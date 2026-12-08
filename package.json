@@ -1,6 +1,6 @@
 {
   "name": "finview-frontend",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "private": true,
   "scripts": {
     "dev": "vite",
@@ -8,21 +8,21 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.0",
-    "axios": "^1.21.0",
+    "@hookform/resolvers": "^7.0.12",
+    "axios": "^1.21.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.91.0",
-    "react-router-dom": "^7.18.5",
-    "recharts": "^3.10.1",
+    "react-hook-form": "^7.92.0",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3",
     "zod": "^4.6.7",
     "zustand": "^5.0.16"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
     "postcss": "^8.5.26",
-    "tailwindcss": "^4.3.3",
-    "vite": "^8.3.5"
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
   }
 }
