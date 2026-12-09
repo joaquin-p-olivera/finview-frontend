@@ -8,7 +8,7 @@ import { useAuthStore } from "../store/authStore";
 // Where people write to; without it the contact box is hidden.
 const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL;
 // When this text last changed: update it by hand with every change to the policy.
-const UPDATED = new Date(2026, 9, 13);
+const UPDATED = new Date(2026, 11, 9);
 const UPDATED_TEXT = UPDATED.toLocaleDateString("es-UY", {
   day: "numeric",
   month: "long",
@@ -19,7 +19,7 @@ const SECTIONS = [
   {
     title: "Qué guardamos",
     items: [
-      "Tu cuenta: email, nombre de usuario y tu contraseña cifrada, que nadie puede leer. Si entrás con Google, guardamos el identificador que Google le da a tu cuenta, tu email, y nada más: nunca vemos tu contraseña de Google.",
+      "Tu cuenta: email, nombre de usuario, tu nombre y apellido si los cargás, y tu contraseña cifrada, que nadie puede leer. Si entrás con Google, guardamos el identificador que Google le da a tu cuenta, tu email y tu nombre y apellido (que podés cambiar o borrar en Mi perfil), y nada más: nunca vemos tu contraseña de Google.",
       "Tus estados de cuenta ya leídos: banco, período, últimos 4 dígitos de la tarjeta, totales y cada movimiento con su categoría.",
       "Tus compras del súper: carritos, listas, productos, precios, supermercados y categorías.",
       "Si usás el import por mail: el remitente, el asunto y el nombre del archivo de cada mail que procesamos, para mostrarte el historial.",
