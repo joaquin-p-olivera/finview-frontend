@@ -94,7 +94,7 @@ function PurchaseStoresPage() {
               placeholder="Nombre del supermercado"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+              className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
             />
             <button
               type="submit"
@@ -124,7 +124,7 @@ function PurchaseStoresPage() {
                         value={editingName}
                         onChange={(e) => setEditingName(e.target.value)}
                         autoFocus
-                        className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white focus:border-indigo-500 focus:outline-hidden"
+                        className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-50 focus:border-indigo-500 focus:outline-hidden"
                       />
                       <button
                         type="submit"

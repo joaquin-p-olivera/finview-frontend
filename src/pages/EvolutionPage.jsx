@@ -4,6 +4,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { getByBank, getCategoryTrends } from "../api/stats";
 import AppHeader from "../components/common/AppHeader";
 import LoadingScreen from "../components/common/LoadingScreen";
+import { useChartTheme } from "../theme/chartTheme";
 
 const COLORS = [
   "#6366f1",
@@ -44,7 +45,7 @@ function Segmented({ options, value, onChange, label }) {
           type="button"
           onClick={() => onChange(option)}
           className={`rounded px-3 py-1 ${
-            value === option ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-white"
+            value === option ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-slate-50"
           }`}
         >
           {typeof option === "number" ? `${option} meses` : option}
@@ -92,17 +93,18 @@ function EvolutionPage() {
   }, [months, currency, bank]);
 
   const categories = data?.categories ?? [];
+  const ct = useChartTheme();
   // each category keeps its color in the chart, the legend and the table
   const colorOf = useMemo(() => {
     const colors = {};
     categories
       .filter((c) => c.category !== UNCATEGORIZED)
       .forEach((c, index) => {
-        colors[c.category] = COLORS[index % COLORS.length];
+        colors[c.category] = ct.color(COLORS[index % COLORS.length]);
       });
     colors[UNCATEGORIZED] = UNCATEGORIZED_COLOR;
     return colors;
-  }, [categories]);
+  }, [categories, ct.theme]);
 
   // the picked category, or the biggest one when it isn't in the current data
   const selected = categories.find((c) => c.category === picked) ?? categories[0];
@@ -181,8 +183,8 @@ function EvolutionPage() {
                       onClick={() => setPicked(c.category)}
                       className={`flex items-center gap-2 rounded-full border px-3 py-1 text-xs ${
                         active
-                          ? "border-slate-500 bg-slate-800 text-white"
-                          : "border-slate-800 text-slate-400 hover:border-slate-600 hover:text-white"
+                          ? "border-slate-500 bg-slate-800 text-slate-50"
+                          : "border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-50"
                       }`}
                     >
                       <span
@@ -197,11 +199,11 @@ function EvolutionPage() {
               <div className="h-80">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                    <XAxis dataKey="month" stroke="#94a3b8" fontSize={12} />
-                    <YAxis stroke="#94a3b8" fontSize={12} tickFormatter={formatAxis} />
+                    <CartesianGrid strokeDasharray="3 3" stroke={ct.gridSoft} />
+                    <XAxis dataKey="month" stroke={ct.axis} fontSize={12} />
+                    <YAxis stroke={ct.axis} fontSize={12} tickFormatter={formatAxis} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155" }}
+                      contentStyle={ct.tooltip}
                       formatter={(value) => [formatMoney(value, currency), selected.category]}
                     />
                     <Line
@@ -209,7 +211,7 @@ function EvolutionPage() {
                       dataKey="value"
                       stroke={colorOf[selected.category]}
                       strokeWidth={3}
-                      dot={{ r: 4, strokeWidth: 2, fill: "#0f172a" }}
+                      dot={{ r: 4, strokeWidth: 2, fill: ct.surface }}
                       activeDot={{ r: 6 }}
                     />
                   </LineChart>

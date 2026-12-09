@@ -112,19 +112,19 @@ function TransactionsPage() {
             placeholder="Buscar descripción..."
             value={filters.search}
             onChange={(e) => handleFilterChange("search", e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
           />
           <input
             type="date"
             value={filters.startDate}
             onChange={(e) => handleFilterChange("startDate", e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-hidden"
+            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 focus:border-indigo-500 focus:outline-hidden"
           />
           <input
             type="date"
             value={filters.endDate}
             onChange={(e) => handleFilterChange("endDate", e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-hidden"
+            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 focus:border-indigo-500 focus:outline-hidden"
           />
         </div>
 

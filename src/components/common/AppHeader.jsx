@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../../store/authStore";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 
 // Top bar shared by the main pages. On desktop it's the usual row of links;
 // on phones the links, user and logout move into a menu so nothing overflows,
@@ -35,7 +36,7 @@ function AppHeader({ links = [], showUpload = false, showUser = false, showLogou
 
         <div className="hidden items-center gap-3 text-sm md:flex">
           {navLinks.map((link) => (
-            <Link key={link.to} to={link.to} className="text-slate-400 hover:text-white">
+            <Link key={link.to} to={link.to} className="text-slate-400 hover:text-slate-50">
               {link.label}
             </Link>
           ))}
@@ -48,6 +49,7 @@ function AppHeader({ links = [], showUpload = false, showUser = false, showLogou
             </Link>
           )}
           {showUser && <span className="text-slate-400">{username}</span>}
+          <ThemeToggle />
           {showLogout && (
             <button
               onClick={logout}
@@ -80,7 +82,7 @@ function AppHeader({ links = [], showUpload = false, showUser = false, showLogou
             aria-controls="app-header-menu"
             className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border ${
               menuOpen
-                ? "border-slate-600 bg-slate-800 text-white"
+                ? "border-slate-600 bg-slate-800 text-slate-50"
                 : "border-slate-700 text-slate-300 hover:bg-slate-800"
             }`}
           >
@@ -103,7 +105,7 @@ function AppHeader({ links = [], showUpload = false, showUser = false, showLogou
       {menuOpen && (
         <>
           <div
-            className="absolute inset-x-0 top-full h-screen bg-slate-950/70 md:hidden"
+            className="absolute inset-x-0 top-full h-screen bg-slate-950/70 light:bg-black/30 md:hidden"
             onClick={() => setMenuOpen(false)}
             aria-hidden="true"
           />
@@ -117,12 +119,16 @@ function AppHeader({ links = [], showUpload = false, showUser = false, showLogou
                 key={link.to}
                 to={link.to}
                 onClick={() => setMenuOpen(false)}
-                className="flex h-12 items-center rounded-lg px-3 text-[15px] text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="flex h-12 items-center rounded-lg px-3 text-[15px] text-slate-300 hover:bg-slate-800 hover:text-slate-50"
               >
                 {link.label}
               </Link>
             ))}
             <div className="my-2 h-px bg-slate-800" />
+            <div className="px-3 pt-1 pb-3">
+              <span className="mb-2 block text-sm text-slate-400">Tema</span>
+              <ThemeToggle variant="segmented" />
+            </div>
             <div className="flex items-center justify-between gap-3 px-3 pt-1">
               <span className="truncate text-sm text-slate-400">{username}</span>
               <button
