@@ -228,7 +228,7 @@ function PurchaseCartPage() {
                 // Delayed so a tap on a suggestion lands before the list closes.
                 onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
                 autoComplete="off"
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
                 required
               />
               {showSuggestions && suggestions.length > 0 && (
@@ -271,7 +271,7 @@ function PurchaseCartPage() {
               step="0.01"
               value={newItem.price}
               onChange={(e) => setNewItem((p) => ({ ...p, price: e.target.value }))}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+              className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
               required={selectedProduct?.last_price == null}
             />
             <input
@@ -280,7 +280,7 @@ function PurchaseCartPage() {
               min="1"
               value={newItem.quantity}
               onChange={(e) => setNewItem((p) => ({ ...p, quantity: e.target.value }))}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+              className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
             />
             <button
               type="submit"
@@ -297,7 +297,7 @@ function PurchaseCartPage() {
                   type="button"
                   onClick={() => setNewItem((p) => ({ ...p, category_id: cat.id }))}
                   className={`rounded-full px-2 py-1 text-xs transition ${
-                    newItem.category_id === cat.id ? "ring-2 ring-white" : ""
+                    newItem.category_id === cat.id ? "ring-2 ring-slate-50" : ""
                   }`}
                   style={{ backgroundColor: cat.color || "#6366f1" }}
                 >
@@ -386,7 +386,7 @@ function PurchaseCartPage() {
                           <>
                             <button
                               onClick={() => setEditingItem(item.id)}
-                              className="text-sm text-slate-400 hover:text-white"
+                              className="text-sm text-slate-400 hover:text-slate-50"
                             >
                               Editar
                             </button>

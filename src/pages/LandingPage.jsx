@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "../components/common/Logo";
+import ThemeToggle from "../components/common/ThemeToggle";
 import FinviewTour, { GroceriesDrawing, Icon, StatementsDrawing } from "../components/help/FinviewTour";
 
 // Home page for visitors who aren't logged in: what Finview is, the same
@@ -34,12 +35,15 @@ function LandingPage() {
     <div className="min-h-screen bg-slate-950 text-slate-50">
       <header className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 md:px-6 md:py-4">
         <Logo />
-        <Link
-          to="/login"
-          className="rounded-md border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800"
-        >
-          Iniciar sesión
-        </Link>
+        <div className="flex items-center gap-2">
+          <ThemeToggle variant="icon" />
+          <Link
+            to="/login"
+            className="rounded-md border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800"
+          >
+            Iniciar sesión
+          </Link>
+        </div>
       </header>
 
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-10 md:px-6 md:py-14">

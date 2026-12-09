@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import AppHeader from "../components/common/AppHeader";
 import Logo from "../components/common/Logo";
+import ThemeToggle from "../components/common/ThemeToggle";
 import { useAuthStore } from "../store/authStore";
 
 // Privacy policy in plain words. Public: Google's consent screen links here.
@@ -72,12 +73,15 @@ function PrivacyPage() {
       ) : (
         <header className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 md:px-6 md:py-4">
           <Logo />
-          <Link
-            to="/login"
-            className="rounded-md bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-400"
-          >
-            Iniciar sesión
-          </Link>
+          <div className="flex items-center gap-2">
+            <ThemeToggle variant="icon" />
+            <Link
+              to="/login"
+              className="rounded-md bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-400"
+            >
+              Iniciar sesión
+            </Link>
+          </div>
         </header>
       )}
 

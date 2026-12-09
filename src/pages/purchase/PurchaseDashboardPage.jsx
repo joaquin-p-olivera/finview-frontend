@@ -185,7 +185,7 @@ function PurchaseDashboardPage() {
                 <select
                   value={selectedStore}
                   onChange={(e) => setSelectedStore(e.target.value)}
-                  className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-hidden"
+                  className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 focus:border-indigo-500 focus:outline-hidden"
                 >
                   <option value="" disabled>
                     Elegí el supermercado
@@ -206,7 +206,7 @@ function PurchaseDashboardPage() {
                   onChange={(e) => setNewCartName(e.target.value)}
                   autoFocus={stores.length > 0}
                   required
-                  className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+                  className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
                 />
               )}
               <button

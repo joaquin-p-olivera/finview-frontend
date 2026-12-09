@@ -6,6 +6,20 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#020617" />
+    <script>
+      // Light / dark before the first paint (same logic as src/store/themeStore.js).
+      (function () {
+        try {
+          var pref = localStorage.getItem("finview-theme");
+          var light = pref === "light" || (pref !== "dark" && window.matchMedia("(prefers-color-scheme: light)").matches);
+          if (light) {
+            document.documentElement.classList.add("light");
+            document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f1f5f9");
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-slate-950 text-slate-50">
     <div id="root"></div>

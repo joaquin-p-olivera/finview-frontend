@@ -192,7 +192,7 @@ function PurchaseProductsPage() {
             placeholder="Buscar producto"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden sm:max-w-xs"
+            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden sm:max-w-xs"
           />
           {products.length > 0 && (
             <p className="text-sm text-slate-400">
@@ -226,7 +226,7 @@ function PurchaseProductsPage() {
                               value={editingName}
                               onChange={(e) => setEditingName(e.target.value)}
                               autoFocus
-                              className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white focus:border-indigo-500 focus:outline-hidden"
+                              className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-50 focus:border-indigo-500 focus:outline-hidden"
                             />
                             <button type="submit" className="text-emerald-400 hover:text-emerald-300">Guardar</button>
                             <button type="button" onClick={() => setEditingId(null)} className="text-slate-400 hover:text-slate-300">
@@ -256,11 +256,11 @@ function PurchaseProductsPage() {
                             <span>IA: ¿es el mismo producto que "{product.suggested_merge_into_name}"?</span>
                             <button
                               onClick={() => handleMerge(product, product.suggested_merge_into_id)}
-                              className="font-medium text-indigo-300 hover:text-white"
+                              className="font-medium text-indigo-300 hover:text-slate-50"
                             >
                               Unir
                             </button>
-                            <button onClick={() => handleDismiss(product)} className="text-slate-400 hover:text-white">
+                            <button onClick={() => handleDismiss(product)} className="text-slate-400 hover:text-slate-50">
                               No
                             </button>
                           </div>
@@ -268,7 +268,7 @@ function PurchaseProductsPage() {
                         {product.ai_note && !product.suggested_merge_into_name && (
                           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-amber-900/20 px-3 py-2 text-xs text-amber-200">
                             <span>IA: {product.ai_note}</span>
-                            <button onClick={() => handleDismiss(product)} className="text-slate-400 hover:text-white">
+                            <button onClick={() => handleDismiss(product)} className="text-slate-400 hover:text-slate-50">
                               Listo
                             </button>
                           </div>
@@ -278,7 +278,7 @@ function PurchaseProductsPage() {
                             autoFocus
                             defaultValue=""
                             onChange={(e) => handleMerge(product, e.target.value)}
-                            className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white"
+                            className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-50"
                           >
                             <option value="" disabled>Unir con…</option>
                             {products
@@ -299,7 +299,7 @@ function PurchaseProductsPage() {
                           aria-label="Categoría"
                           value={product.category_id || ""}
                           onChange={(e) => handleCategory(product, e.target.value)}
-                          className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-white"
+                          className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-50"
                         >
                           <option value="">Sin categoría</option>
                           {categories.map((cat) => (

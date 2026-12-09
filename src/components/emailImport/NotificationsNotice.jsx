@@ -84,7 +84,7 @@ function NotificationsNotice({ enabled, onChange }) {
               type="button"
               onClick={() => setResult(null)}
               aria-label="Cerrar"
-              className="absolute right-3 top-2 text-2xl leading-none text-slate-400 hover:text-white"
+              className="absolute right-3 top-2 text-2xl leading-none text-slate-400 hover:text-slate-50"
             >
               ×
             </button>

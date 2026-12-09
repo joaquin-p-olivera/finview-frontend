@@ -6,6 +6,7 @@ import { loginRequest, fetchMe } from "../api/auth";
 import { useAuthStore } from "../store/authStore";
 import GoogleSignIn from "../components/auth/GoogleSignIn";
 import { useSlowHint, SLOW_HINT_TEXT } from "../components/common/LoadingScreen";
+import ThemeToggle from "../components/common/ThemeToggle";
 
 const schema = z.object({
   email: z.string().email("Email inválido"),
@@ -39,7 +40,10 @@ function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950">
+    <div className="relative flex min-h-screen items-center justify-center bg-slate-950">
+      <div className="absolute right-4 top-4">
+        <ThemeToggle variant="icon" />
+      </div>
       <div className="w-full max-w-md rounded-2xl bg-slate-900/70 p-8 shadow-xl shadow-slate-900/70 border border-slate-800">
         <h1 className="mb-2 text-2xl font-semibold text-slate-50">Entrar a Finview</h1>
         <p className="mb-6 text-sm text-slate-400">
