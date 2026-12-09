@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Logo from "../components/common/Logo";
 import ThemeToggle from "../components/common/ThemeToggle";
-import { Icon } from "../components/help/FinviewTour";
+import { Icon } from "../components/help/HelpParts";
 
 // Home page for visitors who aren't logged in: what Finview is, a preview of
 // the dashboard, how it works, what it shows, and the way in. The preview is
