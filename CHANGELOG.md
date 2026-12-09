@@ -11,6 +11,20 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Light mode, next to the existing dark one: a Claro / Oscuro / Sistema picker in the header (and in the phone menu, login, register and public pages), "Sistema" by default following the device, remembered per device. Charts switch to light grid, axes and tooltips and a darker shade of each color so they stay readable on white. ([#115](https://github.com/joaquin-p-olivera/finview-frontend/pull/115))
 
+## [1.14.0] - 8 Dec 2026
+
+### Changed
+
+- Bumped `react-router-dom` from 7.18.5 to 7.18.7. ([#112](https://github.com/joaquin-p-olivera/finview-frontend/pull/112))
+- Bumped `vite` from 8.3.5 to 8.4.0 (it also brings `postcss` from 8.5.32 to 8.5.34 in the lockfile, so Dependabot's `postcss` PR #107 was closed as no longer needed). ([#111](https://github.com/joaquin-p-olivera/finview-frontend/pull/111))
+- Bumped `@vitejs/plugin-react` from 6.1.2 to 6.3.1. ([#110](https://github.com/joaquin-p-olivera/finview-frontend/pull/110))
+- Bumped `axios` from 1.21.0 to 1.21.1. ([#109](https://github.com/joaquin-p-olivera/finview-frontend/pull/109))
+- Bumped `tailwindcss` from 4.3.3 to 4.3.5. ([#108](https://github.com/joaquin-p-olivera/finview-frontend/pull/108))
+- Bumped `recharts` from 3.10.1 to 3.11.3. ([#106](https://github.com/joaquin-p-olivera/finview-frontend/pull/106))
+- Bumped `react-hook-form` from 7.91.0 to 7.92.0. ([#105](https://github.com/joaquin-p-olivera/finview-frontend/pull/105))
+- Bumped `@hookform/resolvers` from 7.0.0 to 7.0.12. ([#104](https://github.com/joaquin-p-olivera/finview-frontend/pull/104))
+- Bumped `@tailwindcss/postcss` from 4.3.3 to 4.3.5. ([#103](https://github.com/joaquin-p-olivera/finview-frontend/pull/103))
+
 ## [1.13.0] - 3 Nov 2026
 
 ### Changed
