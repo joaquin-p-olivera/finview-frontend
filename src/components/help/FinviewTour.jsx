@@ -153,7 +153,7 @@ function Step({ icon, tone, title, children }) {
 
 function Card({ id, title, drawing, children }) {
   return (
-    <section id={id} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 md:p-6">
+    <section id={id} className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-5 md:p-6">
       <div className="mb-5 flex items-center justify-between gap-4">
         <h2 className="text-xl font-semibold">{title}</h2>
         {drawing && <div className="hidden shrink-0 sm:block">{drawing}</div>}
@@ -232,7 +232,7 @@ function FinviewTour({ linked = true, drawings = true }) {
         </div>
       </Card>
 
-      <section className="flex gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 md:p-6">
+      <section className="flex gap-4 rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-5 md:p-6">
         <Icon name="offline" tone="sky" />
         <div>
           <h2 className="font-semibold">¿Sin señal en el súper? Tranqui.</h2>

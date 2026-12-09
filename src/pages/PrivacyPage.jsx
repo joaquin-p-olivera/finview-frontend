@@ -77,7 +77,7 @@ function PrivacyPage() {
             <ThemeToggle variant="icon" />
             <Link
               to="/login"
-              className="rounded-md bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-400"
+              className="rounded-full bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-400"
             >
               Iniciar sesión
             </Link>
@@ -97,7 +97,7 @@ function PrivacyPage() {
         {SECTIONS.map((section) => (
           <section
             key={section.title}
-            className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 md:p-6"
+            className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-5 md:p-6"
           >
             <h2 className="mb-3 font-semibold">{section.title}</h2>
             <ul className="list-disc space-y-2 pl-5 text-sm text-slate-400 marker:text-slate-600">

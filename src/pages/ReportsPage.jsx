@@ -50,7 +50,7 @@ function CurrencySection({ data }) {
   const total = statement_total ?? categorized_total;
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+    <section className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-lg font-medium">{currency}</h3>
         <p className="text-sm text-slate-400">

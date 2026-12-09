@@ -80,17 +80,17 @@ function PurchaseStatsPage() {
           <>
             {/* Summary Cards */}
             <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
                 <p className="text-sm text-slate-400">Total gastado</p>
                 <p className="mt-1 text-3xl font-bold text-emerald-400">
                   {formatCurrency(stats?.total_spent || 0)}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
                 <p className="text-sm text-slate-400">Carritos completados</p>
                 <p className="mt-1 text-3xl font-bold">{stats?.carts_count || 0}</p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
                 <p className="text-sm text-slate-400">Promedio por carrito</p>
                 <p className="mt-1 text-3xl font-bold">
                   {formatCurrency(stats?.avg_per_cart || 0)}
@@ -100,7 +100,7 @@ function PurchaseStatsPage() {
 
             <div className="grid gap-8 md:grid-cols-2">
               {/* By Month */}
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
                 <h3 className="mb-4 text-lg font-medium">Gastos por mes</h3>
                 <div className="h-64">
                   {stats?.by_month?.length > 0 ? (
@@ -123,7 +123,7 @@ function PurchaseStatsPage() {
               </div>
 
               {/* By Store */}
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
                 <h3 className="mb-4 text-lg font-medium">Gastos por supermercado</h3>
                 <div className="h-64">
                   {stats?.by_store?.length > 0 ? (
@@ -147,7 +147,7 @@ function PurchaseStatsPage() {
             </div>
 
             {/* Individual Carts */}
-            <div className="mt-8 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+            <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
               <h3 className="mb-4 text-lg font-medium">Gastos individuales</h3>
               <div className="h-64">
                 {stats?.individual_carts?.length > 0 ? (

@@ -159,7 +159,7 @@ function EvolutionPage() {
         {error && <p className="mb-4 text-sm text-red-400">{error}</p>}
 
         {!hasData && !error && (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-8 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-8 text-center text-sm text-slate-400">
             No hay gastos en {currency}
             {bank ? ` con ${bank}` : ""} para mostrar.{" "}
             <Link to="/upload" className="text-indigo-400 hover:text-indigo-300">
@@ -171,7 +171,7 @@ function EvolutionPage() {
 
         {hasData && (
           <>
-            <section className="mb-6 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+            <section className="mb-6 rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
               <div role="group" aria-label="Categoría" className="mb-5 flex flex-wrap gap-2">
                 {categories.map((c) => {
                   const active = c.category === selected.category;
@@ -219,7 +219,7 @@ function EvolutionPage() {
               </div>
             </section>
 
-            <section className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+            <section className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
               <table className="w-full min-w-max text-sm">
                 <thead>
                   <tr className="border-b border-slate-800 text-left text-slate-400">

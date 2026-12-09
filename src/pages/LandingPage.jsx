@@ -16,7 +16,7 @@ function CallToAction() {
     <div className="flex flex-col justify-center gap-3 sm:flex-row">
       <Link
         to="/register"
-        className="inline-flex h-11 items-center justify-center rounded-lg bg-indigo-500 px-5 text-sm font-medium text-white shadow-xs hover:bg-indigo-400"
+        className="inline-flex h-11 items-center justify-center rounded-full bg-indigo-500 px-5 text-sm font-medium text-white shadow-xs hover:bg-indigo-400"
       >
         Crear cuenta
       </Link>

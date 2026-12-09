@@ -126,7 +126,7 @@ function ReviewPage() {
               type="button"
               onClick={handleConfirm}
               disabled={saving || rows.length === 0}
-              className="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-emerald-400 disabled:opacity-60"
+              className="rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-emerald-400 disabled:opacity-60"
             >
               {saving ? "Guardando..." : "Confirmar y guardar"}
             </button>

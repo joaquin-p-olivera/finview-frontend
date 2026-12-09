@@ -31,7 +31,7 @@ function HelpPage() {
             <ThemeToggle variant="icon" />
             <Link
               to="/login"
-              className="rounded-md bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-400"
+              className="rounded-full bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-400"
             >
               Iniciar sesión
             </Link>
@@ -52,7 +52,7 @@ function HelpPage() {
 
         <FinviewTour />
 
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 md:p-6">
+        <section className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-5 md:p-6">
           <h2 className="mb-3 font-semibold">Truquitos</h2>
           <ul className="space-y-2 text-sm text-slate-400">
             <li>

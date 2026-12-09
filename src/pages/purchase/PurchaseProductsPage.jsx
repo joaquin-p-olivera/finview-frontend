@@ -179,7 +179,7 @@ function PurchaseProductsPage() {
             <button
               onClick={handleCategorize}
               disabled={categorizing}
-              className="shrink-0 rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-50"
+              className="shrink-0 rounded-full bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-50"
             >
               {categorizing ? "Categorizando..." : "Categorizar con IA"}
             </button>
@@ -211,7 +211,7 @@ function PurchaseProductsPage() {
         ) : (
           <div className="space-y-6">
             {groups.map((group) => (
-              <section key={group.name} className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/60">
+              <section key={group.name} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs">
                 <h2 className="border-b border-slate-800 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-300">
                   {group.name} <span className="font-normal text-slate-500">({group.items.length})</span>
                 </h2>

@@ -16,11 +16,19 @@ import {
 import { getPurchaseAnalytics, getPurchaseProductPrices } from "../../api/purchase";
 import { getErrorMessage } from "../../api/client";
 import PurchaseAskCard from "../../components/purchase/PurchaseAskCard";
+import AppHeader from "../../components/common/AppHeader";
 import { useChartTheme } from "../../theme/chartTheme";
 
 // Fixed order, checked for color-blind separation between neighbors on the
 // dark background. Used for stores, and for categories without a color.
 const SERIES_COLORS = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008300", "#9085e9", "#e66767"];
+// Same section links as the Compras page, so they show in the header.
+const PURCHASE_LINKS = [
+  { to: "/purchase/lists", label: "Listas" },
+  { to: "/purchase/products", label: "Productos" },
+  { to: "/purchase/stores", label: "Supermercados" },
+  { to: "/purchase/analysis", label: "Análisis" },
+];
 const UNCATEGORIZED = "Sin categoría";
 const OTHERS = "Otras";
 const NEUTRAL = { [UNCATEGORIZED]: "#64748b", [OTHERS]: "#475569" };
@@ -30,7 +38,7 @@ const MAX_CATEGORIES = 7;
 // Recharts styling shared by the charts below, for the current theme.
 const chartStyles = (ct) => ({
   AXIS: { stroke: ct.axis, fontSize: 12 },
-  TOOLTIP_STYLE: { ...ct.tooltip, borderRadius: 8 },
+  TOOLTIP_STYLE: ct.tooltip,
   // Text stays in text colors; the colored swatch next to it carries the series.
   TOOLTIP_ITEM: { color: ct.tooltipItem },
   LEGEND_PROPS: {
@@ -54,8 +62,8 @@ const formatDate = (date) =>
 
 function Card({ title, subtitle, children, className = "" }) {
   return (
-    <section className={`rounded-xl border border-slate-800 bg-slate-900/60 p-4 sm:p-6 ${className}`}>
-      <h2 className="text-lg font-medium">{title}</h2>
+    <section className={`rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-4 sm:p-6 ${className}`}>
+      <h2 className="text-base font-bold">{title}</h2>
       {subtitle && <p className="mt-1 text-sm text-slate-400">{subtitle}</p>}
       <div className="mt-4">{children}</div>
     </section>
@@ -237,19 +245,21 @@ function PurchaseAnalysisPage() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50">
-      <header className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
-        <Link to="/purchase" className="text-lg font-semibold hover:text-indigo-400">← Volver</Link>
-        <Link to="/purchase/stats" className="text-sm text-indigo-400 hover:text-indigo-300">Totales por carrito</Link>
-      </header>
+      <AppHeader links={PURCHASE_LINKS} />
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-5xl px-4 pt-6 pb-10 sm:px-6">
         <div className="mb-6">
-          <h1 className="mb-2 text-2xl font-semibold">Análisis de compras</h1>
-          <p className="mb-4 text-sm text-slate-400">
-            En qué gastás, cómo cambian los precios y dónde conviene comprar. Solo cuenta carritos finalizados.
-          </p>
+          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 className="text-[26px] font-bold tracking-tight md:text-[32px]">Análisis de compras</h1>
+              <p className="mt-1 text-sm text-slate-400">
+                En qué gastás, cómo cambian los precios y dónde conviene comprar. Solo cuenta carritos finalizados.
+              </p>
+            </div>
+            <Link to="/purchase/stats" className="shrink-0 text-sm font-medium text-indigo-300 hover:text-indigo-200">Totales por carrito →</Link>
+          </div>
           <PurchaseAskCard />
-          <div className="flex flex-wrap gap-2">
+          <div role="radiogroup" aria-label="Período" className="inline-flex gap-0.5 rounded-full border border-slate-800 bg-slate-900 p-0.5 text-sm font-medium">
             {[
               [3, "3 meses"],
               [6, "6 meses"],
@@ -258,9 +268,12 @@ function PurchaseAnalysisPage() {
             ].map(([value, label]) => (
               <button
                 key={value}
+                type="button"
+                role="radio"
+                aria-checked={months === value}
                 onClick={() => setMonths(value)}
-                className={`rounded-lg px-3 py-1 text-sm ${
-                  months === value ? "bg-indigo-500 text-white" : "bg-slate-800 text-slate-400"
+                className={`rounded-full px-3.5 py-1 ${
+                  months === value ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-slate-50"
                 }`}
               >
                 {label}
@@ -279,18 +292,18 @@ function PurchaseAnalysisPage() {
           <div className="space-y-6">
             {/* Headline numbers */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
-                <p className="text-sm text-slate-400">Gastado en el período</p>
-                <p className="mt-1 text-3xl font-bold">{formatCurrency(total)}</p>
+              <div className="rounded-2xl bg-hero p-5 text-white">
+                <p className="text-sm text-white/80">Gastado en el período</p>
+                <p className="mt-1 text-3xl font-bold tabular-nums">{formatCurrency(total)}</p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-5">
                 <p className="text-sm text-slate-400">Donde más gastás</p>
                 <p className="mt-1 text-2xl font-bold">{analytics.category_totals[0].category}</p>
                 <p className="text-sm text-slate-400">
                   {formatCurrency(analytics.category_totals[0].total)} · {Math.round(analytics.category_totals[0].share * 100)}% del total
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-5">
                 <p className="text-sm text-slate-400">Tu inflación en el período</p>
                 {lastIndex && index.length > 1 ? (
                   <>
