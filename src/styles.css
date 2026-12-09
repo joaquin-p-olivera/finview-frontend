@@ -1,6 +1,78 @@
 @import 'tailwindcss';
 
 /*
+  Light / dark theme.
+
+  The app is written dark-first: components use the slate scale for
+  backgrounds, borders and text (bg-slate-950 page, bg-slate-900 cards,
+  text-slate-400 secondary text...) and indigo as the accent. Light mode
+  doesn't need a second set of classes: when <html> has the `light` class
+  (set by src/store/themeStore.js and by the inline script in index.html,
+  before the first paint) the palette variables below are swapped, so
+  slate-950 becomes the light page background, slate-50 the dark text, and
+  accents and status colors get a darker shade that passes WCAG AA on white.
+
+  So: keep writing the dark design with these classes and light mode
+  follows. Use `text-slate-50` (not `text-white`) for regular text; keep
+  `text-white` only on colored buttons and badges, where it stays white in
+  both themes. For the rare light-only tweak there's the `light:` variant.
+  Chart colors that are passed as props live in src/theme/chartTheme.js.
+*/
+@custom-variant light (&:where(.light, .light *));
+
+:root {
+  color-scheme: dark;
+}
+
+:root.light {
+  color-scheme: light;
+
+  /* Neutrals: page, cards, borders, text (mirrors the slate scale) */
+  --color-slate-950: #f1f5f9;
+  --color-slate-900: #ffffff;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-400: #475569;
+  --color-slate-300: #334155;
+  --color-slate-200: #1e293b;
+  --color-slate-100: #0f172a;
+  --color-slate-50: #0f172a;
+
+  /* Accent: buttons a step darker, text and links two */
+  --color-indigo-200: #3730a3;
+  --color-indigo-300: #4338ca;
+  --color-indigo-400: #4338ca;
+  --color-indigo-500: #4f46e5;
+  --color-indigo-600: #4338ca;
+  --color-indigo-700: #c7d2fe;
+  --color-indigo-900: #e0e7ff;
+  --color-indigo-950: #eef2ff;
+
+  /* Status colors */
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #047857;
+  --color-emerald-500: #059669;
+  --color-emerald-600: #047857;
+  --color-amber-100: #78350f;
+  --color-amber-200: #92400e;
+  --color-amber-300: #b45309;
+  --color-amber-400: #b45309;
+  --color-amber-600: #b45309;
+  --color-amber-700: #fcd34d;
+  --color-amber-900: #fef3c7;
+  --color-rose-300: #be123c;
+  --color-rose-900: #fecdd3;
+  --color-rose-950: #fff1f2;
+  --color-sky-300: #0369a1;
+  --color-pink-300: #be185d;
+}
+
+/*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
   looks the same as it did with Tailwind CSS v3.

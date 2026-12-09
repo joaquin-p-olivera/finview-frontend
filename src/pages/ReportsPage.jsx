@@ -5,6 +5,7 @@ import { listStatements } from "../api/statements";
 import { getStatementReport } from "../api/stats";
 import AppHeader from "../components/common/AppHeader";
 import LoadingScreen from "../components/common/LoadingScreen";
+import { useChartTheme } from "../theme/chartTheme";
 
 const COLORS = [
   "#6366f1",
@@ -42,6 +43,7 @@ const statementLabel = (s) =>
   `${s.bank_name || "Banco"} · ${formatDate(s.period_start)} al ${formatDate(s.period_end)}`;
 
 function CurrencySection({ data }) {
+  const ct = useChartTheme();
   const { currency, categories, categorized_total, statement_total, other_charges } = data;
   // The pie only has room for positive spend; refunds still count in the table
   const pieData = categories.filter((c) => c.total > 0);
@@ -63,11 +65,11 @@ function CurrencySection({ data }) {
             <PieChart>
               <Pie data={pieData} dataKey="total" nameKey="category" cx="50%" cy="45%" outerRadius={80} stroke="none">
                 {pieData.map((entry, index) => (
-                  <Cell key={entry.category} fill={COLORS[index % COLORS.length]} />
+                  <Cell key={entry.category} fill={ct.color(COLORS[index % COLORS.length])} />
                 ))}
               </Pie>
               <Tooltip
-                contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155" }}
+                contentStyle={ct.tooltip}
                 formatter={(value) => [formatMoney(value, currency), "Total"]}
               />
               <Legend verticalAlign="bottom" height={36} wrapperStyle={{ fontSize: "12px" }} />

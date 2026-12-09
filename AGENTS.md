@@ -98,7 +98,10 @@ import { getActiveCart } from "../api/purchase";
 ## Styling
 
 - **Framework**: Tailwind CSS
-- **Theme**: Dark mode (slate-950 background)
+- **Theme**: Dark and light. Write the dark design (slate-950 page, slate-900 cards, slate-800 borders, slate-50/400 text, indigo accent); light mode is derived from it. When `<html>` has the `light` class, `src/styles.css` swaps the palette variables (slate-950 becomes the light page, slate-50 the dark text, accents and status colors a darker shade for WCAG AA).
+  - Use `text-slate-50` for regular text and hover states, not `text-white`: `text-white` stays white in both themes, so keep it for colored buttons and badges (`bg-indigo-500 text-white`). Same for rings and borders (`ring-slate-50`, not `ring-white`).
+  - For a light-only tweak use the `light:` variant (e.g. `light:bg-black/30`).
+  - The user picks Claro / Oscuro / Sistema with `components/common/ThemeToggle.jsx` (desktop header, phone menu, and the login, register and public pages). The choice is saved per device in `localStorage` (`finview-theme`) by `store/themeStore.js`; "Sistema" follows `prefers-color-scheme`. An inline script in `index.html` applies it before the first paint so the page doesn't flash.
 - **Colors**: 
   - Primary: Indigo (`indigo-500`)
   - Success: Emerald (`emerald-500/600`)
@@ -132,6 +135,8 @@ import { getActiveCart } from "../api/purchase";
 ## Charts
 
 Using `recharts` library. See `PurchaseStatsPage.jsx` for examples.
+
+Recharts takes colors as props, so they don't follow the Tailwind palette swap: take them from `useChartTheme()` (`src/theme/chartTheme.js`), which gives `grid`, `axis`, `tooltip` and friends for the current theme, and `color(hex)` to show a series or category color one shade darker in light mode.
 
 ## Offline / hybrid mode (purchase module)
 
