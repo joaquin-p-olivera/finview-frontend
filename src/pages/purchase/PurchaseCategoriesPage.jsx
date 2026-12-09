@@ -80,7 +80,7 @@ function PurchaseCategoriesPage() {
               placeholder="Nombre de la categoría"
               value={newCategory.name}
               onChange={(e) => setNewCategory((prev) => ({ ...prev, name: e.target.value }))}
-              className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+              className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
             />
             <div className="flex gap-2">
               {colors.map((c) => (
@@ -89,7 +89,7 @@ function PurchaseCategoriesPage() {
                   type="button"
                   onClick={() => setNewCategory((prev) => ({ ...prev, color: c }))}
                   className={`h-9 w-9 rounded-full transition-transform ${
-                    newCategory.color === c ? "scale-110 ring-2 ring-white" : ""
+                    newCategory.color === c ? "scale-110 ring-2 ring-slate-50" : ""
                   }`}
                   style={{ backgroundColor: c }}
                 />

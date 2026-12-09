@@ -4,6 +4,8 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { warmUpApi } from "./api/client";
 import "./styles.css";
+// Applies the saved light / dark theme and follows the device when it's "Sistema".
+import "./store/themeStore";
 
 warmUpApi();
 

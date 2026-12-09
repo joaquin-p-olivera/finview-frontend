@@ -173,7 +173,7 @@ function PurchaseListDetailPage() {
             placeholder="Producto"
             value={newItem.product_name}
             onChange={(e) => setNewItem((p) => ({ ...p, product_name: e.target.value }))}
-            className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+            className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
             required
           />
           <input
@@ -182,7 +182,7 @@ function PurchaseListDetailPage() {
             min="1"
             value={newItem.quantity}
             onChange={(e) => setNewItem((p) => ({ ...p, quantity: e.target.value }))}
-            className="w-20 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+            className="w-20 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
           />
           <button
             type="submit"
@@ -250,7 +250,7 @@ function PurchaseListDetailPage() {
                   min="0"
                   value={modalData.price}
                   onChange={(e) => setModalData((p) => ({ ...p, price: e.target.value }))}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-white"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-slate-50"
                   placeholder="0.00"
                   autoFocus
                 />
@@ -262,7 +262,7 @@ function PurchaseListDetailPage() {
                   min="1"
                   value={modalData.quantity}
                   onChange={(e) => setModalData((p) => ({ ...p, quantity: e.target.value }))}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-white"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-slate-50"
                 />
               </div>
             </div>

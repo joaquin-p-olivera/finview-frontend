@@ -124,7 +124,7 @@ function PurchaseAskCard() {
           maxLength={MAX_LENGTH}
           disabled={asking || remaining === 0}
           placeholder="¿Cuánto gasté en verduras el mes pasado?"
-          className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder:text-slate-500 disabled:opacity-60"
+          className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 placeholder:text-slate-500 disabled:opacity-60"
         />
         <button
           type="submit"

@@ -202,7 +202,7 @@ function EmailImportPage() {
             <section>
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="text-base font-medium">Últimos mails recibidos</h3>
-                <button type="button" onClick={load} className="text-xs text-slate-400 hover:text-white">
+                <button type="button" onClick={load} className="text-xs text-slate-400 hover:text-slate-50">
                   Actualizar
                 </button>
               </div>

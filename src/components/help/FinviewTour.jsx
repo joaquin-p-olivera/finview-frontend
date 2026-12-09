@@ -109,12 +109,12 @@ export function Icon({ name, tone = "indigo" }) {
 export function StatementsDrawing({ className = "h-24 w-auto" }) {
   return (
     <svg viewBox="0 0 160 90" className={className} aria-hidden="true">
-      <rect x="1" y="1" width="158" height="88" rx="12" fill="#0f172a" stroke="#1e293b" />
+      <rect x="1" y="1" width="158" height="88" rx="12" className="fill-slate-900 stroke-slate-800" />
       <circle cx="42" cy="45" r="24" fill="#6366f1" />
       <path d="M42 45V21a24 24 0 0 1 22.8 16.6z" fill="#22c55e" />
       <path d="M42 45l22.8-7.4A24 24 0 0 1 58 63z" fill="#f97316" />
-      <rect x="84" y="52" width="12" height="20" rx="3" fill="#334155" />
-      <rect x="102" y="42" width="12" height="30" rx="3" fill="#475569" />
+      <rect x="84" y="52" width="12" height="20" rx="3" className="fill-slate-700" />
+      <rect x="102" y="42" width="12" height="30" rx="3" className="fill-slate-600" />
       <rect x="120" y="30" width="12" height="42" rx="3" fill="#818cf8" />
       <path d="M84 36l18-8 18 4 18-14" fill="none" stroke="#34d399" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -125,7 +125,7 @@ export function StatementsDrawing({ className = "h-24 w-auto" }) {
 export function GroceriesDrawing({ className = "h-24 w-auto" }) {
   return (
     <svg viewBox="0 0 160 90" className={className} aria-hidden="true">
-      <rect x="1" y="1" width="158" height="88" rx="12" fill="#0f172a" stroke="#1e293b" />
+      <rect x="1" y="1" width="158" height="88" rx="12" className="fill-slate-900 stroke-slate-800" />
       <rect x="98" y="14" width="44" height="58" rx="4" fill="#e2e8f0" />
       <path d="M106 26h28M106 36h20M106 46h24M106 56h16" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
       <path d="M126 56h8" stroke="#22c55e" strokeWidth="3" strokeLinecap="round" />

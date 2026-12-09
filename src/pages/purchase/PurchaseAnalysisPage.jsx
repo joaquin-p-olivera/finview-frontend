@@ -16,6 +16,7 @@ import {
 import { getPurchaseAnalytics, getPurchaseProductPrices } from "../../api/purchase";
 import { getErrorMessage } from "../../api/client";
 import PurchaseAskCard from "../../components/purchase/PurchaseAskCard";
+import { useChartTheme } from "../../theme/chartTheme";
 
 // Fixed order, checked for color-blind separation between neighbors on the
 // dark background. Used for stores, and for categories without a color.
@@ -26,14 +27,17 @@ const NEUTRAL = { [UNCATEGORIZED]: "#64748b", [OTHERS]: "#475569" };
 // Past this many categories the smallest ones fold into "Otras".
 const MAX_CATEGORIES = 7;
 
-const AXIS = { stroke: "#94a3b8", fontSize: 12 };
-const TOOLTIP_STYLE = { backgroundColor: "#1e293b", border: "1px solid #334155", borderRadius: 8 };
-// Text stays in text colors; the colored swatch next to it carries the series.
-const TOOLTIP_ITEM = { color: "#e2e8f0" };
-const LEGEND_PROPS = {
-  wrapperStyle: { fontSize: 12, paddingTop: 8 },
-  formatter: (value) => <span style={{ color: "#cbd5e1" }}>{value}</span>,
-};
+// Recharts styling shared by the charts below, for the current theme.
+const chartStyles = (ct) => ({
+  AXIS: { stroke: ct.axis, fontSize: 12 },
+  TOOLTIP_STYLE: { ...ct.tooltip, borderRadius: 8 },
+  // Text stays in text colors; the colored swatch next to it carries the series.
+  TOOLTIP_ITEM: { color: ct.tooltipItem },
+  LEGEND_PROPS: {
+    wrapperStyle: { fontSize: 12, paddingTop: 8 },
+    formatter: (value) => <span style={{ color: ct.legendText }}>{value}</span>,
+  },
+});
 
 const formatCurrency = (value) =>
   new Intl.NumberFormat("es-UY", { style: "currency", currency: "UYU", maximumFractionDigits: 0 }).format(value);
@@ -93,17 +97,19 @@ function useCategorySeries(analytics) {
 }
 
 function StackedCategoryChart({ data, xKey, xFormatter, series, tooltipLabel }) {
+  const ct = useChartTheme();
+  const { AXIS, TOOLTIP_STYLE, TOOLTIP_ITEM, LEGEND_PROPS } = chartStyles(ct);
   return (
     <div className="h-72">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ left: -12, right: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke={ct.gridSoft} vertical={false} />
           <XAxis dataKey={xKey} {...AXIS} tickFormatter={xFormatter} />
           <YAxis {...AXIS} tickFormatter={formatThousands} />
           <Tooltip
             contentStyle={TOOLTIP_STYLE}
             itemStyle={TOOLTIP_ITEM}
-            cursor={{ fill: "#33415555" }}
+            cursor={{ fill: ct.cursor }}
             labelFormatter={tooltipLabel}
             formatter={(value, name) => [formatCurrency(value), name]}
           />
@@ -113,9 +119,9 @@ function StackedCategoryChart({ data, xKey, xFormatter, series, tooltipLabel }) 
               key={key}
               dataKey={key}
               stackId="spend"
-              fill={series.color(key)}
+              fill={ct.color(series.color(key))}
               // 2px gap in the background color between stacked segments.
-              stroke="#0b1120"
+              stroke={ct.separator}
               strokeWidth={2}
               radius={i === series.keys.length - 1 ? [4, 4, 0, 0] : 0}
             />
@@ -127,6 +133,8 @@ function StackedCategoryChart({ data, xKey, xFormatter, series, tooltipLabel }) 
 }
 
 function ProductPriceChart({ productId }) {
+  const ct = useChartTheme();
+  const { AXIS, TOOLTIP_STYLE, TOOLTIP_ITEM, LEGEND_PROPS } = chartStyles(ct);
   const [history, setHistory] = useState(null);
 
   useEffect(() => {
@@ -149,7 +157,7 @@ function ProductPriceChart({ productId }) {
     <div className="h-64">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={rows} margin={{ left: -12, right: 8 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke={ct.gridSoft} vertical={false} />
           <XAxis dataKey="date" {...AXIS} tickFormatter={formatDate} />
           <YAxis {...AXIS} domain={["auto", "auto"]} tickFormatter={(v) => `$${v}`} />
           <Tooltip
@@ -163,9 +171,9 @@ function ProductPriceChart({ productId }) {
             <Line
               key={store}
               dataKey={store}
-              stroke={SERIES_COLORS[i % SERIES_COLORS.length]}
+              stroke={ct.color(SERIES_COLORS[i % SERIES_COLORS.length])}
               strokeWidth={2}
-              dot={{ r: 4, strokeWidth: 2, stroke: "#0b1120", fill: SERIES_COLORS[i % SERIES_COLORS.length] }}
+              dot={{ r: 4, strokeWidth: 2, stroke: ct.separator, fill: ct.color(SERIES_COLORS[i % SERIES_COLORS.length]) }}
               activeDot={{ r: 6 }}
               connectNulls
               isAnimationActive={false}
@@ -178,6 +186,8 @@ function ProductPriceChart({ productId }) {
 }
 
 function PurchaseAnalysisPage() {
+  const ct = useChartTheme();
+  const { AXIS, TOOLTIP_STYLE, TOOLTIP_ITEM, LEGEND_PROPS } = chartStyles(ct);
   const [analytics, setAnalytics] = useState(null);
   const [months, setMonths] = useState(3);
   const [loading, setLoading] = useState(true);
@@ -332,7 +342,7 @@ function PurchaseAnalysisPage() {
               <select
                 value={productId}
                 onChange={(e) => setProductId(e.target.value)}
-                className="mb-4 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white sm:max-w-xs"
+                className="mb-4 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 sm:max-w-xs"
               >
                 {pickable.map(([id, name]) => (
                   <option key={id} value={id}>{name}</option>
@@ -349,10 +359,10 @@ function PurchaseAnalysisPage() {
                 <div className="h-56">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={index} margin={{ left: -12, right: 8 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke={ct.gridSoft} vertical={false} />
                       <XAxis dataKey="month" {...AXIS} tickFormatter={formatMonth} />
                       <YAxis {...AXIS} domain={["auto", "auto"]} />
-                      <ReferenceLine y={100} stroke="#475569" strokeDasharray="4 4" />
+                      <ReferenceLine y={100} stroke={ct.reference} strokeDasharray="4 4" />
                       <Tooltip
                         contentStyle={TOOLTIP_STYLE}
                         itemStyle={TOOLTIP_ITEM}
@@ -367,7 +377,7 @@ function PurchaseAnalysisPage() {
                           "Índice",
                         ]}
                       />
-                      <Line dataKey="index" stroke="#3987e5" strokeWidth={2} dot={{ r: 4, fill: "#3987e5" }} isAnimationActive={false} />
+                      <Line dataKey="index" stroke={ct.color("#3987e5")} strokeWidth={2} dot={{ r: 4, fill: ct.color("#3987e5") }} isAnimationActive={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

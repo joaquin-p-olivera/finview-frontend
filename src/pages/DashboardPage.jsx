@@ -26,6 +26,7 @@ import {
 import { listStatements } from "../api/statements";
 import LoadingScreen from "../components/common/LoadingScreen";
 import AppHeader from "../components/common/AppHeader";
+import { useChartTheme } from "../theme/chartTheme";
 
 const COLORS = [
   "#6366f1",
@@ -41,6 +42,7 @@ const COLORS = [
 ];
 
 function DashboardPage() {
+  const ct = useChartTheme();
   const [summary, setSummary] = useState(null);
   const [byMonth, setByMonth] = useState([]);
   const [byCategory, setByCategory] = useState([]);
@@ -182,7 +184,7 @@ function DashboardPage() {
                 key={c}
                 onClick={() => setCurrency(c)}
                 className={`rounded px-3 py-1 ${
-                  currency === c ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-white"
+                  currency === c ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-slate-50"
                 }`}
               >
                 {c}
@@ -220,14 +222,14 @@ function DashboardPage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={byMonth}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="month" stroke="#94a3b8" fontSize={12} />
-                  <YAxis stroke="#94a3b8" fontSize={12} tickFormatter={formatAxis} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} />
+                  <XAxis dataKey="month" stroke={ct.axis} fontSize={12} />
+                  <YAxis stroke={ct.axis} fontSize={12} tickFormatter={formatAxis} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155" }}
+                    contentStyle={ct.tooltip}
                     formatter={(value) => [formatCurrency(value), "Total"]}
                   />
-                  <Bar dataKey="total" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="total" fill={ct.color("#6366f1")} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -249,7 +251,7 @@ function DashboardPage() {
                 className={`rounded px-2 py-1 ${
                   categoryPeriod === "latest"
                     ? "bg-indigo-500 text-white"
-                    : "text-slate-400 hover:text-white"
+                    : "text-slate-400 hover:text-slate-50"
                 }`}
               >
                 Último mes
@@ -259,7 +261,7 @@ function DashboardPage() {
                 className={`rounded px-2 py-1 ${
                   categoryPeriod === "all"
                     ? "bg-indigo-500 text-white"
-                    : "text-slate-400 hover:text-white"
+                    : "text-slate-400 hover:text-slate-50"
                 }`}
               >
                 Todo
@@ -285,11 +287,11 @@ function DashboardPage() {
                     outerRadius={70}
                   >
                     {categorizedData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                      <Cell key={`cell-${index}`} fill={ct.color(COLORS[index % COLORS.length])} />
                     ))}
                   </Pie>
                   <Tooltip
-                    contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155" }}
+                    contentStyle={ct.tooltip}
                     formatter={(value) => [formatCurrency(value), "Total"]}
                   />
                   <Legend
@@ -312,7 +314,7 @@ function DashboardPage() {
                 className={`rounded px-2 py-1 ${
                   bankPeriod === "latest"
                     ? "bg-indigo-500 text-white"
-                    : "text-slate-400 hover:text-white"
+                    : "text-slate-400 hover:text-slate-50"
                 }`}
               >
                 Último mes
@@ -322,7 +324,7 @@ function DashboardPage() {
                 className={`rounded px-2 py-1 ${
                   bankPeriod === "all"
                     ? "bg-indigo-500 text-white"
-                    : "text-slate-400 hover:text-white"
+                    : "text-slate-400 hover:text-slate-50"
                 }`}
               >
                 Todo
@@ -331,14 +333,14 @@ function DashboardPage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={byBank} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis type="number" stroke="#94a3b8" fontSize={12} tickFormatter={formatAxis} />
-                  <YAxis dataKey="bank" type="category" stroke="#94a3b8" fontSize={12} width={100} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} />
+                  <XAxis type="number" stroke={ct.axis} fontSize={12} tickFormatter={formatAxis} />
+                  <YAxis dataKey="bank" type="category" stroke={ct.axis} fontSize={12} width={100} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155" }}
+                    contentStyle={ct.tooltip}
                     formatter={(value) => [formatCurrency(value), "Total"]}
                   />
-                  <Bar dataKey="total" fill="#8b5cf6" radius={[0, 4, 4, 0]} />
+                  <Bar dataKey="total" fill={ct.color("#8b5cf6")} radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -352,7 +354,7 @@ function DashboardPage() {
                 className={`rounded px-2 py-1 ${
                   merchantPeriod === "latest"
                     ? "bg-indigo-500 text-white"
-                    : "text-slate-400 hover:text-white"
+                    : "text-slate-400 hover:text-slate-50"
                 }`}
               >
                 Último mes
@@ -362,7 +364,7 @@ function DashboardPage() {
                 className={`rounded px-2 py-1 ${
                   merchantPeriod === "all"
                     ? "bg-indigo-500 text-white"
-                    : "text-slate-400 hover:text-white"
+                    : "text-slate-400 hover:text-slate-50"
                 }`}
               >
                 Todo
@@ -371,14 +373,14 @@ function DashboardPage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={topMerchants}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="merchant" stroke="#94a3b8" fontSize={12} />
-                  <YAxis stroke="#94a3b8" fontSize={12} tickFormatter={formatAxis} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} />
+                  <XAxis dataKey="merchant" stroke={ct.axis} fontSize={12} />
+                  <YAxis stroke={ct.axis} fontSize={12} tickFormatter={formatAxis} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155" }}
+                    contentStyle={ct.tooltip}
                     formatter={(value) => [formatCurrency(value), "Total"]}
                   />
-                  <Bar dataKey="total" fill="#f97316" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="total" fill={ct.color("#f97316")} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -390,15 +392,15 @@ function DashboardPage() {
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={trends}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="date" stroke="#94a3b8" fontSize={12} />
-                <YAxis stroke="#94a3b8" fontSize={12} tickFormatter={formatAxis} />
+                <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} />
+                <XAxis dataKey="date" stroke={ct.axis} fontSize={12} />
+                <YAxis stroke={ct.axis} fontSize={12} tickFormatter={formatAxis} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155" }}
+                  contentStyle={ct.tooltip}
                   formatter={(value) => [formatCurrency(value), "Total"]}
                 />
                 <Legend />
-                <Line type="monotone" dataKey="total" stroke="#22c55e" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="total" stroke={ct.color("#22c55e")} strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

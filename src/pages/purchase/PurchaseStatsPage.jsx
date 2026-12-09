@@ -10,10 +10,12 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { getPurchaseStats } from "../../api/purchase";
+import { useChartTheme } from "../../theme/chartTheme";
 
 const COLORS = ["#6366f1", "#8b5cf6", "#ec4899", "#f43f5e", "#f97316", "#eab308", "#22c55e", "#14b8a6"];
 
 function PurchaseStatsPage() {
+  const ct = useChartTheme();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -104,14 +106,14 @@ function PurchaseStatsPage() {
                   {stats?.by_month?.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={stats.by_month}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                        <XAxis dataKey="month" stroke="#94a3b8" fontSize={12} />
-                        <YAxis stroke="#94a3b8" fontSize={12} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                        <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} />
+                        <XAxis dataKey="month" stroke={ct.axis} fontSize={12} />
+                        <YAxis stroke={ct.axis} fontSize={12} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
                         <Tooltip
-                          contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155" }}
+                          contentStyle={ct.tooltip}
                           formatter={(value) => [formatCurrency(value), "Total"]}
                         />
-                        <Bar dataKey="total" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="total" fill={ct.color("#6366f1")} radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (
@@ -127,14 +129,14 @@ function PurchaseStatsPage() {
                   {stats?.by_store?.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={stats.by_store} layout="vertical">
-                        <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                        <XAxis type="number" stroke="#94a3b8" fontSize={12} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
-                        <YAxis dataKey="store" type="category" stroke="#94a3b8" fontSize={12} width={100} />
+                        <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} />
+                        <XAxis type="number" stroke={ct.axis} fontSize={12} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                        <YAxis dataKey="store" type="category" stroke={ct.axis} fontSize={12} width={100} />
                         <Tooltip
-                          contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155" }}
+                          contentStyle={ct.tooltip}
                           formatter={(value) => [formatCurrency(value), "Total"]}
                         />
-                        <Bar dataKey="total" fill="#8b5cf6" radius={[0, 4, 4, 0]} />
+                        <Bar dataKey="total" fill={ct.color("#8b5cf6")} radius={[0, 4, 4, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (
@@ -151,17 +153,17 @@ function PurchaseStatsPage() {
                 {stats?.individual_carts?.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={stats.individual_carts}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                      <XAxis dataKey="date" stroke="#94a3b8" fontSize={12} />
-                      <YAxis stroke="#94a3b8" fontSize={12} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                      <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} />
+                      <XAxis dataKey="date" stroke={ct.axis} fontSize={12} />
+                      <YAxis stroke={ct.axis} fontSize={12} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
                       <Tooltip
-                        contentStyle={{ backgroundColor: "#1e293b", border: "1px solid #334155" }}
+                        contentStyle={ct.tooltip}
                         formatter={(value, name, props) => [
                           formatCurrency(value),
                           props.payload.store || "Sin nombre"
                         ]}
                       />
-                      <Bar dataKey="total" fill="#22c55e" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="total" fill={ct.color("#22c55e")} radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
