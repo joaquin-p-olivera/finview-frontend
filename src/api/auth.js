@@ -35,3 +35,9 @@ export const fetchMe = async () => {
   return data;
 };
 
+
+// Edits the current user; only the fields sent change. An empty name clears it.
+export const updateMe = async (changes) => {
+  const { data } = await api.put("/auth/me", changes);
+  return data;
+};

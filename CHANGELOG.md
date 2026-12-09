@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- "Mi perfil" in the account menu (and in "Más" on phones) to set or change your first and last name. Accounts that sign in with Google get the name Google gives. The home greeting uses the first name, and the username when there is none; the account menu shows the full name and its initials. The privacy policy now says the name is saved. Needs the backend with names ([finview-backend#BEPR](https://github.com/joaquin-p-olivera/finview-backend/pull/BEPR)). (PRLINK)
+
 ### Changed
 
 - New look, second part: login and register with a gradient panel next to the form (a band on top on phones); "Subir estado" with the header, a drop area and the file name and size once picked; the cart with category chips in their color, quantity × price on each product, and the total as the highlighted card (on phones it stays at the bottom with "Finalizar"); Análisis with the header and its Compras sections, pill period picker and the period total highlighted. Cards and main buttons across the app get the new rounded look. The landing page is redesigned: hero with a sample of the new home next to the headline "Tus gastos, claros y en orden.", three numbered steps, a "Qué te muestra" grid with small examples, a closing call to action and a footer; the help page uses the same headline. The home's highlighted card shows the latest month with spending (statements arrive after the month closes, so the calendar month was often $ 0) and its daily spending line. ([#119](https://github.com/joaquin-p-olivera/finview-frontend/pull/119))

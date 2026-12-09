@@ -23,6 +23,7 @@ import {
 import { listStatements } from "../api/statements";
 import { useAuthStore } from "../store/authStore";
 import LoadingScreen from "../components/common/LoadingScreen";
+import { displayFirstName } from "../store/userName";
 import AppHeader from "../components/common/AppHeader";
 import { useChartTheme } from "../theme/chartTheme";
 
@@ -187,7 +188,7 @@ function DashboardPage() {
   const maxCategory = categorizedData.reduce((m, c) => Math.max(m, c.total), 0);
   const totalBanks = byBank.reduce((sum, b) => sum + b.total, 0);
   const maxBank = byBank.reduce((m, b) => Math.max(m, b.total), 0);
-  const firstName = user?.username ? user.username.split(/[\s._-]/)[0] : "";
+  const firstName = displayFirstName(user);
 
   if (loading) {
     return <LoadingScreen />;
