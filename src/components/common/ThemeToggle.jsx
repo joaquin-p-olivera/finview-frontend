@@ -71,7 +71,7 @@ function ThemeToggle({ variant = "menu" }) {
 
   if (variant === "segmented") {
     return (
-      <div role="radiogroup" aria-label="Tema" className="grid grid-cols-3 gap-1 rounded-lg border border-slate-700 p-1">
+      <div role="radiogroup" aria-label="Tema" className="grid grid-cols-3 gap-1 rounded-full border border-slate-800 bg-slate-950 p-1">
         {OPTIONS.map((option) => {
           const selected = preference === option.value;
           return (
@@ -81,7 +81,7 @@ function ThemeToggle({ variant = "menu" }) {
               role="radio"
               aria-checked={selected}
               onClick={() => setPreference(option.value)}
-              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-md text-sm ${
+              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full text-sm ${
                 selected ? "bg-indigo-500 text-white" : "text-slate-300 hover:bg-slate-800"
               }`}
             >
@@ -95,7 +95,7 @@ function ThemeToggle({ variant = "menu" }) {
   }
 
   const current = OPTIONS.find((o) => o.value === preference);
-  const size = variant === "icon" ? "h-9 w-9" : "h-8 w-8";
+  const size = "h-9 w-9";
 
   return (
     <div ref={ref} className="relative">
@@ -106,7 +106,7 @@ function ThemeToggle({ variant = "menu" }) {
         aria-expanded={open}
         aria-label={`Tema: ${current.label}`}
         title={`Tema: ${current.label}`}
-        className={`inline-flex ${size} items-center justify-center rounded-md border border-slate-700 text-slate-300 hover:bg-slate-800`}
+        className={`inline-flex ${size} items-center justify-center rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800`}
       >
         {/* "Sistema" shows the sun or moon that is in effect right now */}
         <ThemeIcon value={theme} />
@@ -115,7 +115,7 @@ function ThemeToggle({ variant = "menu" }) {
         <div
           role="menu"
           aria-label="Tema"
-          className="absolute right-0 top-full z-50 mt-2 w-40 rounded-lg border border-slate-700 bg-slate-900 p-1 shadow-lg"
+          className="absolute right-0 top-full z-50 mt-2 w-40 rounded-xl border border-slate-800 bg-slate-900 p-1 shadow-lg"
         >
           {OPTIONS.map((option) => {
             const selected = preference === option.value;
@@ -129,7 +129,7 @@ function ThemeToggle({ variant = "menu" }) {
                   setPreference(option.value);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm ${
+                className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm ${
                   selected ? "bg-indigo-500/15 text-indigo-300" : "text-slate-300 hover:bg-slate-800"
                 }`}
               >
