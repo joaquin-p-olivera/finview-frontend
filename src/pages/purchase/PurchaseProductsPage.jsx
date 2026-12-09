@@ -173,7 +173,7 @@ function PurchaseProductsPage() {
         {unlinked === 0 && uncategorized > 0 && (
           <div className="mb-6 flex flex-col gap-3 rounded-xl border border-indigo-700/50 bg-indigo-900/20 p-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-indigo-200">
-              {uncategorized} {uncategorized === 1 ? "producto sin categoría" : "productos sin categoría"}. Claude puede
+              {uncategorized} {uncategorized === 1 ? "producto sin categoría" : "productos sin categoría"}. La IA puede
               categorizarlos usando tus categorías o creando nuevas; después podés cambiar las que no te cierren.
             </p>
             <button
