@@ -9,7 +9,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- "Mi perfil" in the account menu (and in "Más" on phones) to set or change your first and last name. Accounts that sign in with Google get the name Google gives. The home greeting uses the first name, and the username when there is none; the account menu shows the full name and its initials. The privacy policy now says the name is saved. Needs the backend with names ([finview-backend#BEPR](https://github.com/joaquin-p-olivera/finview-backend/pull/BEPR)). (PRLINK)
+- "Mi perfil" in the account menu (and in "Más" on phones) to set or change your first and last name. Accounts that sign in with Google get the name Google gives. The home greeting uses the first name, and the username when there is none; the account menu shows the full name and its initials. The privacy policy now says the name is saved. Needs the backend with names ([finview-backend#96](https://github.com/joaquin-p-olivera/finview-backend/pull/96)). ([#120](https://github.com/joaquin-p-olivera/finview-frontend/pull/120))
 
 ### Changed
 
