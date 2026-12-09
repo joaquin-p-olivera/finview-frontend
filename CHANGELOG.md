@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- New look, first part: Plus Jakarta Sans, rounder cards and a calmer palette in both themes. The header shows the main sections as pills, with "Subir estado", the theme picker and an account menu; on phones, a bottom bar with Inicio, Movimientos, a "+" to upload a statement, Compras and "Más". The dashboard is redesigned: a highlighted card with this month's spending, the change against last month and the last 30 days, spending by category as a list with bars, the last 6 months with the current one highlighted, where you spend the most, and spending by bank. ([#PR](https://github.com/joaquin-p-olivera/finview-frontend/pull/PR))
+
 ## [1.15.0] - 9 Dec 2026
 
 ### Added
