@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.15.0] - 9 Dec 2026
+
 ### Added
 
 - Light mode, next to the existing dark one: a Claro / Oscuro / Sistema picker in the header (and in the phone menu, login, register and public pages), "Sistema" by default following the device, remembered per device. Charts switch to light grid, axes and tooltips and a darker shade of each color so they stay readable on white. ([#115](https://github.com/joaquin-p-olivera/finview-frontend/pull/115))
