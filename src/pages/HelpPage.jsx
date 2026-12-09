@@ -42,7 +42,7 @@ function HelpPage() {
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-8 md:px-6">
         <div className="text-center">
           <h1 className="text-3xl font-bold tracking-tight">
-            Tu plata, <span className="text-indigo-400">bajo la lupa</span>
+            Tus gastos, <span className="text-indigo-400">claros y en orden</span>.
           </h1>
           <p className="mx-auto mt-2 max-w-md text-slate-400">
             Finview te muestra en qué se va la plata: lo que gastás con la tarjeta y lo que dejás en

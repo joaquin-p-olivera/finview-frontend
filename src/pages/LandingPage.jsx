@@ -49,7 +49,7 @@ function LandingPage() {
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-10 md:px-6 md:py-14">
         <section className="pb-4 text-center">
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-            Tu plata, <span className="text-indigo-400">bajo la lupa</span>
+            Tus gastos, <span className="text-indigo-400">claros y en orden</span>.
           </h1>
           <p className="mx-auto mt-4 max-w-lg text-slate-400 md:text-lg">
             Subí el estado de cuenta de la tarjeta, anotá lo que comprás en el súper y Finview te
