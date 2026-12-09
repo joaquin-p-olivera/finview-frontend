@@ -150,7 +150,7 @@ function PurchaseDashboardPage() {
         </div>
 
         {/* Active Cart Section */}
-        <section className="mb-8 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+        <section className="mb-8 rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
           <h2 className="mb-4 text-xl font-semibold">Carrito Actual</h2>
           
           {activeCart ? (
@@ -173,7 +173,7 @@ function PurchaseDashboardPage() {
               <div className="flex gap-3">
                 <Link
                   to={`/purchase/cart/${activeCart.id}`}
-                  className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400"
+                  className="rounded-full bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400"
                 >
                   Continuar Comprando
                 </Link>
@@ -212,7 +212,7 @@ function PurchaseDashboardPage() {
               <button
                 type="submit"
                 disabled={creatingCart || !canCreateCart}
-                className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
+                className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
               >
                 {creatingCart ? "Creando..." : "Iniciar Carrito"}
               </button>
@@ -221,7 +221,7 @@ function PurchaseDashboardPage() {
         </section>
 
         {/* Categories Section */}
-        <section className="mb-8 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+        <section className="mb-8 rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-semibold">Categorías</h2>
             <div className="flex gap-4">
@@ -263,7 +263,7 @@ function PurchaseDashboardPage() {
 
         <div className="grid gap-8 md:grid-cols-2">
           {/* Recent Carts */}
-          <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+          <section className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
             <h2 className="mb-4 text-lg font-semibold">Historial de Carritos</h2>
             {carts.filter(c => !c.is_active).length === 0 ? (
               <p className="text-slate-400">No hay carritos completados</p>
@@ -288,7 +288,7 @@ function PurchaseDashboardPage() {
           </section>
 
           {/* Shopping Lists */}
-          <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+          <section className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold">Apuntes de Compras</h2>
               <Link

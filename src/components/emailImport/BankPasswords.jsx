@@ -76,7 +76,7 @@ function BankPasswords() {
   };
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 text-sm text-slate-300">
+    <section className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6 text-sm text-slate-300">
       <h3 className="text-base font-medium text-slate-100">PDFs con contraseña</h3>
       <p className="mt-1 text-slate-400">
         Algunos bancos protegen el PDF (Santander usa tu cédula). Guardá la contraseña de cada banco
@@ -138,7 +138,7 @@ function BankPasswords() {
         <button
           type="submit"
           disabled={saving || !bankName.trim() || !password}
-          className="shrink-0 rounded-md bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-60"
+          className="shrink-0 rounded-full bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-60"
         >
           {saving ? "Guardando..." : "Guardar"}
         </button>

@@ -100,7 +100,7 @@ function TransactionsPage() {
           <button
             onClick={exportCSV}
             disabled={transactions.length === 0}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
+            className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
           >
             Exportar CSV
           </button>
@@ -128,7 +128,7 @@ function TransactionsPage() {
           />
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+        <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-800 bg-slate-900 text-slate-400">

@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { registerRequest, loginRequest, fetchMe } from "../api/auth";
 import { useAuthStore } from "../store/authStore";
 import GoogleSignIn from "../components/auth/GoogleSignIn";
-import ThemeToggle from "../components/common/ThemeToggle";
+import AuthLayout from "../components/auth/AuthLayout";
 
 const schema = z
   .object({
@@ -51,12 +51,8 @@ function RegisterPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-slate-950">
-      <div className="absolute right-4 top-4">
-        <ThemeToggle variant="icon" />
-      </div>
-      <div className="w-full max-w-md rounded-2xl bg-slate-900/70 p-8 shadow-xl shadow-slate-900/70 border border-slate-800">
-        <h1 className="mb-2 text-2xl font-semibold text-slate-50">Crear cuenta</h1>
+    <AuthLayout>
+        <h1 className="mb-2 text-2xl font-bold tracking-tight text-slate-50">Crear cuenta</h1>
         <p className="mb-6 text-sm text-slate-400">
           Configurá Finview para empezar a analizar tus gastos.
         </p>
@@ -66,7 +62,7 @@ function RegisterPage() {
             <label className="block text-sm font-medium text-slate-200">Email</label>
             <input
               type="email"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40"
+              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40"
               placeholder="tu@email.com"
               {...register("email")}
             />
@@ -78,7 +74,7 @@ function RegisterPage() {
             <label className="block text-sm font-medium text-slate-200">Nombre de usuario</label>
             <input
               type="text"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40"
+              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40"
               placeholder="pepe"
               {...register("username")}
             />
@@ -90,7 +86,7 @@ function RegisterPage() {
             <label className="block text-sm font-medium text-slate-200">Contraseña</label>
             <input
               type="password"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40"
+              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40"
               placeholder="********"
               {...register("password")}
             />
@@ -104,7 +100,7 @@ function RegisterPage() {
             </label>
             <input
               type="password"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40"
+              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40"
               placeholder="********"
               {...register("confirmPassword")}
             />
@@ -115,7 +111,7 @@ function RegisterPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 inline-flex w-full items-center justify-center rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-indigo-400 disabled:opacity-60"
+            className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white shadow-xs hover:bg-indigo-400 disabled:opacity-60"
           >
             {isSubmitting ? "Creando cuenta..." : "Crear cuenta"}
           </button>
@@ -133,8 +129,7 @@ function RegisterPage() {
           </Link>
           .
         </p>
-      </div>
-    </div>
+    </AuthLayout>
   );
 }
 

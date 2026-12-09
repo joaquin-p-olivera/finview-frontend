@@ -69,7 +69,7 @@ function DashboardPage() {
         const [sum, month, trend] = await Promise.all([
           getSummary(currency),
           getByMonth(6, currency),
-          getTrends(30, currency),
+          getTrends(90, currency),
         ]);
         setSummary(sum);
         setByMonth(month.reverse());
@@ -147,11 +147,43 @@ function DashboardPage() {
     return new Intl.DateTimeFormat("es-UY", { month: "short" }).format(new Date(y, mo - 1, 1)).replace(".", "");
   };
 
+  // Statements arrive after the month closes, so the calendar month is often
+  // empty: the hero shows the latest month that has spending instead.
+  const shownMonth = byMonth.length ? byMonth[byMonth.length - 1] : null;
+  const shownKey = shownMonth?.month;
+  const prevKey = (() => {
+    if (!shownKey) return null;
+    const [y, mo] = shownKey.split("-").map(Number);
+    const d = new Date(y, mo - 2, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  })();
+  const nowKey = (() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  })();
   // Spending: going up is bad, going down is good.
-  const current = summary?.total_spent_current_month || 0;
-  const previous = summary?.total_spent_previous_month || 0;
+  const current = shownMonth?.total || 0;
+  const previous = byMonth.find((m) => m.month === prevKey)?.total || 0;
   const change = previous > 0 ? ((current - previous) / previous) * 100 : null;
-  const monthName = new Intl.DateTimeFormat("es-UY", { month: "long" }).format(new Date()).toLowerCase();
+  const monthName = shownKey
+    ? new Intl.DateTimeFormat("es-UY", { month: "long" })
+        .format(new Date(Number(shownKey.slice(0, 4)), Number(shownKey.slice(5, 7)) - 1, 1))
+        .toLowerCase()
+    : new Intl.DateTimeFormat("es-UY", { month: "long" }).format(new Date()).toLowerCase();
+  const heroLabel = !shownKey || shownKey === nowKey ? "Gastaste este mes" : `Gastaste en ${monthName}`;
+  // Daily spending of the month in the hero, every day present so the line reads as a month
+  const monthDays = (() => {
+    if (!shownKey) return [];
+    const byDate = Object.fromEntries(trends.filter((t) => t.date.startsWith(shownKey)).map((t) => [t.date, t.total]));
+    if (Object.keys(byDate).length < 2) return [];
+    const [y, mo] = shownKey.split("-").map(Number);
+    const last = shownKey === nowKey ? new Date().getDate() : new Date(y, mo, 0).getDate();
+    return Array.from({ length: last }, (_, i) => {
+      const date = `${shownKey}-${String(i + 1).padStart(2, "0")}`;
+      return { date, day: i + 1, total: byDate[date] || 0 };
+    });
+  })();
+  const shortMonth = shownKey ? formatMonth(shownKey).toLowerCase() : "";
   const maxCategory = categorizedData.reduce((m, c) => Math.max(m, c.total), 0);
   const totalBanks = byBank.reduce((sum, b) => sum + b.total, 0);
   const maxBank = byBank.reduce((m, b) => Math.max(m, b.total), 0);
@@ -213,7 +245,7 @@ function DashboardPage() {
             <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-white/[.07]" aria-hidden="true" />
             <div className="relative flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
               <div>
-                <p className="text-sm font-medium text-white/80">Gastaste este mes</p>
+                <p className="text-sm font-medium text-white/80">{heroLabel}</p>
                 <p className="mt-1 text-[40px] font-bold leading-none tracking-tight tabular-nums md:text-[52px]">
                   {formatCurrency(current)}
                 </p>
@@ -241,22 +273,23 @@ function DashboardPage() {
                 </div>
               </div>
             </div>
-            {trends.length > 1 && (
+            {monthDays.length > 1 && (
               <>
-                <div className="relative -mx-2 mt-5 h-20 lg:h-auto lg:min-h-20 lg:flex-1">
+                <div className="relative -mx-2 mt-5 h-20 lg:mt-auto lg:h-36">
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={trends}>
+                    <AreaChart data={monthDays}>
                       <defs>
                         <linearGradient id="dashTrend" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0%" stopColor="#fff" stopOpacity={0.22} />
                           <stop offset="100%" stopColor="#fff" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <XAxis dataKey="date" hide />
+                      <XAxis dataKey="day" hide />
                       <YAxis hide />
                       <Tooltip
                         cursor={{ stroke: "rgba(255,255,255,.4)" }}
                         contentStyle={ct.tooltip}
+                        labelFormatter={(day) => `${day} ${shortMonth}`}
                         formatter={(value) => [formatCurrency(value), "Gasto"]}
                       />
                       <Area type="monotone" dataKey="total" stroke="#fff" strokeOpacity={0.85} strokeWidth={1.6} fill="url(#dashTrend)" />
@@ -264,9 +297,9 @@ function DashboardPage() {
                   </ResponsiveContainer>
                 </div>
                 <p className="relative mt-1 flex justify-between text-xs text-white/70">
-                  <span>{trends[0].date}</span>
-                  <span>Últimos 30 días</span>
-                  <span>{trends[trends.length - 1].date}</span>
+                  <span>1 {shortMonth}</span>
+                  <span>Gasto por día</span>
+                  <span>{monthDays.length} {shortMonth}</span>
                 </p>
               </>
             )}

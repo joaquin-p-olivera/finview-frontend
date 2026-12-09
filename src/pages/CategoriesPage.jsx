@@ -80,7 +80,7 @@ function CategoriesPage() {
           </p>
         </div>
 
-        <form onSubmit={handleCreate} className="mb-8 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+        <form onSubmit={handleCreate} className="mb-8 rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
           <h3 className="mb-4 text-lg font-medium">Nueva categoría</h3>
           <div className="flex flex-col gap-4 sm:flex-row">
             <input
@@ -106,7 +106,7 @@ function CategoriesPage() {
             <button
               type="submit"
               disabled={isCreating}
-              className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
+              className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
             >
               {isCreating ? "Agregando..." : "Agregar"}
             </button>
@@ -121,7 +121,7 @@ function CategoriesPage() {
             No tenés categorías. Creá una arriba.
           </p>
         ) : (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+          <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs overflow-hidden">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-800 bg-slate-900 text-slate-400">
                 <tr>
