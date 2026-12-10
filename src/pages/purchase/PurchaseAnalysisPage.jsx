@@ -17,18 +17,12 @@ import { getPurchaseAnalytics, getPurchaseProductPrices } from "../../api/purcha
 import { getErrorMessage } from "../../api/client";
 import PurchaseAskCard from "../../components/purchase/PurchaseAskCard";
 import AppHeader from "../../components/common/AppHeader";
+import { PURCHASE_LINKS } from "../../components/common/PageParts";
 import { useChartTheme } from "../../theme/chartTheme";
 
 // Fixed order, checked for color-blind separation between neighbors on the
 // dark background. Used for stores, and for categories without a color.
 const SERIES_COLORS = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008300", "#9085e9", "#e66767"];
-// Same section links as the Compras page, so they show in the header.
-const PURCHASE_LINKS = [
-  { to: "/purchase/lists", label: "Listas" },
-  { to: "/purchase/products", label: "Productos" },
-  { to: "/purchase/stores", label: "Supermercados" },
-  { to: "/purchase/analysis", label: "Análisis" },
-];
 const UNCATEGORIZED = "Sin categoría";
 const OTHERS = "Otras";
 const NEUTRAL = { [UNCATEGORIZED]: "#64748b", [OTHERS]: "#475569" };

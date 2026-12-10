@@ -6,7 +6,18 @@ import {
   deleteListItem,
   getActiveCart,
 } from "../../api/purchase";
+import AppHeader from "../../components/common/AppHeader";
 import LoadingScreen from "../../components/common/LoadingScreen";
+import {
+  BUTTON_CLASS,
+  Card,
+  Icon,
+  ICONS,
+  IconButton,
+  INPUT_CLASS,
+  PURCHASE_LINKS,
+} from "../../components/common/PageParts";
+import { useChartTheme } from "../../theme/chartTheme";
 import SyncBanner from "../../components/common/SyncBanner";
 import { getErrorMessage } from "../../api/client";
 import { onOutboxOpSent, onOutboxSynced } from "../../offline/outbox";
@@ -19,6 +30,50 @@ import {
   useOutbox,
   writeCache,
 } from "../../offline/purchaseOffline";
+
+const NO_CATEGORY = "Otros";
+
+// Items grouped by the category of the product with the same name (the
+// backend looks it up); items never bought go last, under "Otros".
+const groupItems = (items) => {
+  const groups = new Map();
+  for (const item of items) {
+    const name = item.category_name || NO_CATEGORY;
+    if (!groups.has(name)) groups.set(name, { name, color: item.category_color, items: [] });
+    groups.get(name).items.push(item);
+  }
+  return [...groups.values()].sort((a, b) =>
+    a.name === NO_CATEGORY ? 1 : b.name === NO_CATEGORY ? -1 : a.name.localeCompare(b.name, "es")
+  );
+};
+
+function ItemRow({ item, onToggle, onDelete }) {
+  return (
+    <li className={`flex items-center gap-3 py-2.5 ${item.is_checked ? "opacity-55" : ""}`}>
+      <button
+        type="button"
+        role="checkbox"
+        aria-checked={item.is_checked}
+        aria-label={item.is_checked ? `Desmarcar ${item.product_name}` : `Agregar ${item.product_name} al carrito`}
+        onClick={() => onToggle(item)}
+        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
+          item.is_checked ? "bg-indigo-500 text-white" : "border-2 border-slate-600 hover:border-indigo-400"
+        }`}
+      >
+        {item.is_checked && <Icon d={ICONS.check} size={14} />}
+      </button>
+      <span className={`min-w-0 flex-1 text-sm font-medium ${item.is_checked ? "line-through" : ""}`}>
+        {item.product_name}
+      </span>
+      {item.quantity && (
+        <span className="rounded-full bg-slate-800 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-300">
+          x{item.quantity}
+        </span>
+      )}
+      <IconButton d={ICONS.x} label={`Quitar ${item.product_name}`} onClick={() => onDelete(item.id)} />
+    </li>
+  );
+}
 
 function PurchaseListDetailPage() {
   const { id } = useParams();
@@ -33,6 +88,7 @@ function PurchaseListDetailPage() {
   const [modalItem, setModalItem] = useState(null);
   const [modalData, setModalData] = useState({ price: "", quantity: 1 });
   const { ops } = useOutbox();
+  const ct = useChartTheme();
 
   const list = useMemo(() => applyListOps(serverList, ops), [serverList, ops]);
   const pending = ops.filter((op) => op.listId === id || (activeCart && op.cartId === activeCart.id)).length;
@@ -101,7 +157,7 @@ function PurchaseListDetailPage() {
 
   const handleOpenModal = (item) => {
     if (!activeCart) {
-      alert("No hay un carrito activo. Creá uno primero en Carrito de Compras.");
+      alert("No hay un carrito en curso. Empezá uno en Compras.");
       return;
     }
     if (item.is_checked) {
@@ -135,8 +191,10 @@ function PurchaseListDetailPage() {
     }
   };
 
-  const checkedCount = list?.items?.filter(i => i.is_checked).length || 0;
-  const totalCount = list?.items?.length || 0;
+  const items = list?.items || [];
+  const checkedCount = items.filter((i) => i.is_checked).length;
+  const totalCount = items.length;
+  const groups = useMemo(() => groupItems(items), [items]);
 
   if (loading) {
     return <LoadingScreen />;
@@ -144,140 +202,146 @@ function PurchaseListDetailPage() {
 
   if (!list) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-50 flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-slate-950 text-slate-50">
         <p>Lista no encontrada</p>
       </div>
     );
   }
 
+  const pct = totalCount ? (checkedCount / totalCount) * 100 : 0;
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50">
-      <header className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
-        <Link to="/purchase/lists" className="text-lg font-semibold hover:text-indigo-400">← Volver</Link>
-      </header>
+      <AppHeader links={PURCHASE_LINKS} />
 
-      <main className="mx-auto max-w-3xl px-6 py-8">
+      <main className="mx-auto max-w-3xl px-4 pt-6 pb-10 md:px-6 md:pt-8">
         <SyncBanner pending={pending} stale={stale} />
+        <Link to="/purchase/lists" className="mb-2 inline-block text-sm font-medium text-slate-400 hover:text-slate-50">← Listas</Link>
 
-        <div className="mb-8">
-          <h1 className="mb-1 text-3xl font-bold">{list.name}</h1>
-          <p className="text-slate-400">
-            {checkedCount} de {totalCount} productos marcados
-          </p>
+        <div className="relative mb-5 overflow-hidden rounded-2xl bg-hero p-5 text-white md:p-6">
+          <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-white/10" aria-hidden="true" />
+          <p className="relative text-sm text-white/80">Lista</p>
+          <h1 className="relative text-[26px] font-bold tracking-tight md:text-[30px]">{list.name}</h1>
+          {totalCount > 0 && (
+            <>
+              <div className="relative mt-4 flex items-center justify-between text-sm">
+                <span>{checkedCount} de {totalCount} en el carrito</span>
+                <span className="font-semibold">
+                  {checkedCount === totalCount ? "¡Listo!" : `Faltan ${totalCount - checkedCount}`}
+                </span>
+              </div>
+              <div className="relative mt-2 h-2 rounded-full bg-white/20">
+                <div className="h-2 rounded-full bg-white" style={{ width: `${pct}%` }} />
+              </div>
+            </>
+          )}
+          <div className="relative mt-4">
+            {activeCart ? (
+              <Link
+                to={`/purchase/cart/${activeCart.id}`}
+                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#4338ca]"
+              >
+                <Icon d={ICONS.cart} size={16} /> Ir al carrito
+              </Link>
+            ) : (
+              <Link
+                to="/purchase"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#4338ca]"
+              >
+                <Icon d={ICONS.cart} size={16} /> Empezar un carrito
+              </Link>
+            )}
+          </div>
         </div>
 
-        {/* Add Item Form */}
-        <form onSubmit={handleAddItem} className="mb-6 flex gap-3">
+        <form onSubmit={handleAddItem} className="mb-5 flex gap-2">
           <input
             type="text"
-            placeholder="Producto"
+            placeholder="Agregar producto"
+            aria-label="Producto"
             value={newItem.product_name}
             onChange={(e) => setNewItem((p) => ({ ...p, product_name: e.target.value }))}
-            className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+            className={`${INPUT_CLASS} flex-1`}
             required
           />
           <input
             type="number"
-            placeholder="Cant"
+            placeholder="1"
+            aria-label="Cantidad"
             min="1"
             value={newItem.quantity}
             onChange={(e) => setNewItem((p) => ({ ...p, quantity: e.target.value }))}
-            className="w-20 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+            className={`${INPUT_CLASS} w-16 text-center`}
           />
-          <button
-            type="submit"
-            disabled={adding}
-            className="rounded-full bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-50"
-          >
-            {adding ? "Agregando..." : "Agregar"}
+          <button type="submit" disabled={adding} className={BUTTON_CLASS} aria-label="Agregar">
+            <Icon d={ICONS.plus} size={16} />
+            <span className="hidden sm:inline">{adding ? "Agregando…" : "Agregar"}</span>
           </button>
         </form>
 
-        {/* Items List */}
         {totalCount === 0 ? (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-8 text-center text-slate-400">
-            No hay productos en esta lista. Agregá uno arriba.
-          </div>
+          <Card className="text-center text-sm text-slate-400">No hay productos en esta lista. Agregá uno arriba.</Card>
         ) : (
-          <ul className="space-y-2">
-            {list.items?.map((item) => (
-              <li
-                key={item.id}
-                className={`flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/60 p-4 ${
-                  item.is_checked ? "opacity-50" : ""
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    checked={item.is_checked}
-                    onChange={() => handleOpenModal(item)}
-                    className="h-5 w-5 rounded-sm border-slate-600 bg-slate-900 text-indigo-500"
+          <div className="space-y-4">
+            {groups.map((group) => (
+              <Card key={group.name} padding="px-4 pt-3 pb-1 md:px-5">
+                <p className="flex items-center gap-2 text-xs font-bold tracking-wide text-slate-400 uppercase">
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ background: group.color ? ct.color(group.color) : "var(--color-slate-600)" }}
                   />
-                  <span className={item.is_checked ? "line-through" : ""}>
-                    {item.product_name}
-                  </span>
-                  {item.quantity && (
-                    <span className="text-sm text-slate-400">x{item.quantity}</span>
-                  )}
-                </div>
-                <button
-                  onClick={() => handleDeleteItem(item.id)}
-                  className="text-sm text-red-400 hover:text-red-300"
-                >
-                  Eliminar
-                </button>
-              </li>
+                  {group.name}
+                </p>
+                <ul className="divide-y divide-slate-800">
+                  {group.items.map((item) => (
+                    <ItemRow key={item.id} item={item} onToggle={handleOpenModal} onDelete={handleDeleteItem} />
+                  ))}
+                </ul>
+              </Card>
             ))}
-          </ul>
+          </div>
         )}
       </main>
 
-      {/* Add to Cart Modal */}
       {modalItem && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-6">
-            <h3 className="mb-4 text-lg font-semibold">Agregar al Carrito</h3>
-            <p className="mb-4 text-slate-300">
-              <span className="font-medium">{modalItem.product_name}</span>
-            </p>
-            <div className="grid gap-4">
-              <div>
-                <label className="mb-1 block text-sm text-slate-400">Precio</label>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 sm:items-center">
+          <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6">
+            <h3 className="text-lg font-bold">Agregar al carrito</h3>
+            <p className="mb-4 text-sm text-slate-400">{modalItem.product_name}</p>
+            <div className="grid grid-cols-2 gap-3">
+              <label className="text-sm text-slate-400">
+                Precio
                 <input
                   type="number"
                   step="0.01"
                   min="0"
+                  inputMode="decimal"
                   value={modalData.price}
                   onChange={(e) => setModalData((p) => ({ ...p, price: e.target.value }))}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-slate-50"
-                  placeholder="0.00"
+                  className={`${INPUT_CLASS} mt-1 w-full`}
+                  placeholder="0,00"
                   autoFocus
                 />
-              </div>
-              <div>
-                <label className="mb-1 block text-sm text-slate-400">Cantidad</label>
+              </label>
+              <label className="text-sm text-slate-400">
+                Cantidad
                 <input
                   type="number"
                   min="1"
                   value={modalData.quantity}
                   onChange={(e) => setModalData((p) => ({ ...p, quantity: e.target.value }))}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-slate-50"
+                  className={`${INPUT_CLASS} mt-1 w-full`}
                 />
-              </div>
+              </label>
             </div>
             <div className="mt-6 flex gap-3">
               <button
                 onClick={() => setModalItem(null)}
-                className="flex-1 rounded-lg border border-slate-700 py-2 text-slate-300 hover:bg-slate-800"
+                className="flex-1 rounded-full border border-slate-700 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800"
               >
                 Cancelar
               </button>
-              <button
-                onClick={handleAddToCartSingle}
-                disabled={!modalData.price}
-                className="flex-1 rounded-full bg-emerald-600 py-2 text-white hover:bg-emerald-500 disabled:opacity-50"
-              >
+              <button onClick={handleAddToCartSingle} disabled={!modalData.price} className={`${BUTTON_CLASS} flex-1`}>
                 Agregar
               </button>
             </div>
