@@ -180,7 +180,7 @@ function AppHeader({ links = [] }) {
           </div>
 
           <div className="ml-auto md:hidden">
-            <ThemeToggle variant="icon" />
+            <ThemeToggle />
           </div>
         </div>
 

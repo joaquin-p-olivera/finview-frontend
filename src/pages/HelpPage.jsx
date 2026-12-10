@@ -235,7 +235,7 @@ function HelpPage() {
         <header className="flex items-center justify-between gap-3 px-4 pt-4 pb-2 md:px-6 md:pt-5">
           <Logo />
           <div className="flex items-center gap-2">
-            <ThemeToggle variant="icon" />
+            <ThemeToggle />
             <Link to="/login" className="rounded-full bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400">
               Iniciar sesión
             </Link>

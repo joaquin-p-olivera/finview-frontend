@@ -14,7 +14,7 @@ function AuthLayout({ children }) {
   return (
     <div className="relative grid min-h-screen bg-slate-950 lg:grid-cols-2">
       <div className="absolute right-4 top-4 z-10 lg:right-6 lg:top-6">
-        <ThemeToggle variant="icon" />
+        <ThemeToggle />
       </div>
       <div className="relative overflow-hidden bg-hero px-6 pt-8 pb-24 text-white lg:m-4 lg:rounded-3xl lg:p-12">
         <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/10" aria-hidden="true" />
