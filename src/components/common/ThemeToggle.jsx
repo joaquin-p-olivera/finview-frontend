@@ -1,3 +1,5 @@
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useThemeStore } from "../../store/themeStore";
 
 // Picker for the light / dark theme. Two looks:
@@ -45,9 +47,57 @@ function ThemeIcon({ value, size = 18 }) {
   );
 }
 
+const prefersReducedMotion = () =>
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+// Changes the theme with a transition: the new theme grows as a circle from
+// the button that was pressed (View Transitions API), or the colors fade where
+// the browser lacks it. No animation when the visible theme stays the same
+// (e.g. "Sistema" resolving to the current one) or with reduced motion.
+function changeTheme(setPreference, value, origin) {
+  const before = useThemeStore.getState().theme;
+  const root = document.documentElement;
+  const willChange = () => {
+    const media = window.matchMedia?.("(prefers-color-scheme: light)");
+    const after = value === "system" ? (media?.matches ? "light" : "dark") : value;
+    return after !== before;
+  };
+
+  if (prefersReducedMotion() || !willChange()) {
+    setPreference(value);
+    return;
+  }
+
+  if (document.startViewTransition && origin) {
+    const rect = origin.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setPreference(value));
+    });
+    transition.ready
+      .then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 450, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+        );
+      })
+      .catch(() => {});
+    return;
+  }
+
+  root.classList.add("theme-fade");
+  setPreference(value);
+  window.setTimeout(() => root.classList.remove("theme-fade"), 350);
+}
+
 function ThemeToggle({ variant = "button" }) {
   const preference = useThemeStore((s) => s.preference);
   const setPreference = useThemeStore((s) => s.setPreference);
+  const buttonRef = useRef(null);
+  // Spin the icon only after a press, not every time the page loads.
+  const [pressed, setPressed] = useState(false);
 
   if (variant === "segmented") {
     return (
@@ -60,7 +110,7 @@ function ThemeToggle({ variant = "button" }) {
               type="button"
               role="radio"
               aria-checked={selected}
-              onClick={() => setPreference(option.value)}
+              onClick={(e) => changeTheme(setPreference, option.value, e.currentTarget)}
               className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full text-sm ${
                 selected ? "bg-indigo-500 text-white" : "text-slate-300 hover:bg-slate-800"
               }`}
@@ -82,13 +132,20 @@ function ThemeToggle({ variant = "button" }) {
   return (
     <button
       type="button"
-      onClick={() => setPreference(next.value)}
+      ref={buttonRef}
+      onClick={() => {
+        setPressed(true);
+        changeTheme(setPreference, next.value, buttonRef.current);
+      }}
       aria-label={label}
       title={label}
       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800"
     >
       {/* The icon shows the chosen option: sun, moon or monitor for "Sistema" */}
-      <ThemeIcon value={current.value} />
+      {/* key restarts the spin-in animation each time the option changes */}
+      <span key={current.value} className={`inline-flex ${pressed ? "theme-icon-in" : ""}`}>
+        <ThemeIcon value={current.value} />
+      </span>
     </button>
   );
 }
