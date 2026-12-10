@@ -9,7 +9,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- New look, fifth part: Categorías. A warning with the transactions still without a category and a link to them; the add form with the color right below; each category with its number of transactions and what you spent in the latest month with spend, as a gray bar, biggest first; name and color editable in the same row (before, categories could only be deleted); tapping a category opens its transactions. Transacciones accepts `?categoria=<id>` or `?categoria=sin` to open filtered. Needs [finview-backend#102](https://github.com/joaquin-p-olivera/finview-backend/pull/102). (PRLINK)
+- New look, fifth part: Categorías. A warning with the transactions still without a category and a link to them; the add form with the color right below; each category with its number of transactions and what you spent in the latest month with spend, as a gray bar, biggest first; name and color editable in the same row (before, categories could only be deleted); tapping a category opens its transactions. Transacciones accepts `?categoria=<id>` or `?categoria=sin` to open filtered. Needs [finview-backend#102](https://github.com/joaquin-p-olivera/finview-backend/pull/102). ([#129](https://github.com/joaquin-p-olivera/finview-frontend/pull/129))
 
 ### Changed
 
