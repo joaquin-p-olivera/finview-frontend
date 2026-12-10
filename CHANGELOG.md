@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Confirmations and error messages no longer use the browser's own dialogs: deleting or discarding something asks in a modal with the app's look (red button for destructive actions, Escape or a click outside cancels, works in light and dark and on phones), and errors show as a short notice that closes itself. Covers transactions, categories, statement review, login, register, bank passwords, the import address and the cart; the remaining Compras pages follow after their redesign. ([#127](https://github.com/joaquin-p-olivera/finview-frontend/pull/127))
+
 ## [1.16.0] - 10 Dec 2026
 
 ### Added
