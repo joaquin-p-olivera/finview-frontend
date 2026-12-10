@@ -7,6 +7,7 @@ import { useAuthStore } from "../store/authStore";
 import GoogleSignIn from "../components/auth/GoogleSignIn";
 import { useSlowHint, SLOW_HINT_TEXT } from "../components/common/LoadingScreen";
 import AuthLayout from "../components/auth/AuthLayout";
+import { useToast } from "../components/common/Dialogs";
 
 const schema = z.object({
   email: z.string().email("Email inválido"),
@@ -14,6 +15,7 @@ const schema = z.object({
 });
 
 function LoginPage() {
+  const toast = useToast();
   const navigate = useNavigate();
   const setToken = useAuthStore((s) => s.setToken);
   const setUser = useAuthStore((s) => s.setUser);
@@ -35,7 +37,7 @@ function LoginPage() {
       navigate("/", { replace: true });
     } catch (err) {
       console.error(err);
-      alert("No se pudo iniciar sesión. Verificá tus datos.");
+      toast.error("No se pudo iniciar sesión. Verificá tus datos.");
     }
   };
 

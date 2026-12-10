@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { deleteBankPassword, getBankPasswords, saveBankPassword } from "../../api/emailImport";
 import { getErrorMessage } from "../../api/client";
+import { useConfirm } from "../common/Dialogs";
 
 const inputClass =
   "w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none";
@@ -29,6 +30,7 @@ function EyeIcon({ crossed }) {
 // Saved PDF passwords per bank, so the email import can open protected
 // statements (Santander uses the holder's ID number).
 function BankPasswords() {
+  const confirm = useConfirm();
   const [items, setItems] = useState([]);
   const [bankName, setBankName] = useState("");
   const [password, setPassword] = useState("");
@@ -66,7 +68,12 @@ function BankPasswords() {
   };
 
   const remove = async (item) => {
-    if (!window.confirm(`¿Borrar la contraseña de ${item.bank_name}?`)) return;
+    const ok = await confirm({
+      title: `¿Borrar la contraseña de ${item.bank_name}?`,
+      confirmLabel: "Borrar",
+      danger: true,
+    });
+    if (!ok) return;
     try {
       await deleteBankPassword(item.id);
       await load();

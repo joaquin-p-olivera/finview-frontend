@@ -154,4 +154,4 @@ Meant for the supermarket, where mobile data is unreliable:
 - All monetary values displayed in UYU (Uruguayan Pesos)
 - Dates formatted in `es-UY` locale
 - Forms use controlled components
-- Error handling with `try/catch` and user alerts
+- Error handling with `try/catch`. Never use `window.confirm` / `alert` / `prompt`: use the hooks from `components/common/Dialogs.jsx` (`<DialogProvider>` is mounted in `main.jsx`). `useConfirm()` opens an app-styled modal and resolves `true`/`false` (`{ title, message, confirmLabel, danger }`; `danger` makes the button red and focuses Cancelar), `useAlert()` is the same modal with one button for results worth reading, and `useToast()` (`toast.error(...)`, `.success`, `.info`) shows a short message that closes itself, for errors

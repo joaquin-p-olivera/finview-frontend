@@ -2,8 +2,11 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { listCategories, createCategory, deleteCategory } from "../api/categories";
 import AppHeader from "../components/common/AppHeader";
+import { useConfirm, useToast } from "../components/common/Dialogs";
 
 function CategoriesPage() {
+  const confirm = useConfirm();
+  const toast = useToast();
   const navigate = useNavigate();
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -51,13 +54,18 @@ function CategoriesPage() {
   };
 
   const handleDelete = async (id) => {
-    if (!confirm("¿Estás seguro de eliminar esta categoría?")) return;
+    const ok = await confirm({
+      title: "¿Eliminar esta categoría?",
+      confirmLabel: "Eliminar",
+      danger: true,
+    });
+    if (!ok) return;
     try {
       await deleteCategory(id);
       fetchCategories();
     } catch (err) {
       console.error(err);
-      alert("No se pudo eliminar la categoría");
+      toast.error("No se pudo eliminar la categoría.");
     }
   };
 

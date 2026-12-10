@@ -3,6 +3,7 @@ import { getByBank, getTransactions, deleteTransaction, updateTransactionCategor
 import { listCategories } from "../api/categories";
 import AppHeader from "../components/common/AppHeader";
 import { Card, Icon, ICONS, Initial, PageTitle, PillSelect, Segmented } from "../components/common/PageParts";
+import { useConfirm, useToast } from "../components/common/Dialogs";
 import { useChartTheme } from "../theme/chartTheme";
 
 const PAGE_SIZE = 20;
@@ -73,6 +74,8 @@ function CategoryPicker({ transaction, categories, onChange, busy }) {
 }
 
 function TransactionsPage() {
+  const confirm = useConfirm();
+  const toast = useToast();
   const [currency, setCurrency] = useState("UYU");
   const [searchInput, setSearchInput] = useState("");
   const [filters, setFilters] = useState({ search: "", startDate: "", endDate: "", category: "", bank: "" });
@@ -128,14 +131,20 @@ function TransactionsPage() {
   const setFilter = (key, value) => setFilters((prev) => ({ ...prev, [key]: value }));
 
   const handleDelete = async (transaction) => {
-    if (!window.confirm("¿Borrar esta transacción? No se puede deshacer.")) return;
+    const ok = await confirm({
+      title: "¿Borrar esta transacción?",
+      message: "No se puede deshacer.",
+      confirmLabel: "Borrar",
+      danger: true,
+    });
+    if (!ok) return;
     setBusyId(transaction.id);
     try {
       await deleteTransaction(transaction.id);
       setReload((n) => n + 1);
     } catch (err) {
       console.error(err);
-      alert("No se pudo borrar la transacción.");
+      toast.error("No se pudo borrar la transacción.");
     } finally {
       setBusyId(null);
     }
@@ -150,7 +159,7 @@ function TransactionsPage() {
       setReload((n) => n + 1);
     } catch (err) {
       console.error(err);
-      alert("No se pudo cambiar la categoría.");
+      toast.error("No se pudo cambiar la categoría.");
     } finally {
       setBusyId(null);
     }

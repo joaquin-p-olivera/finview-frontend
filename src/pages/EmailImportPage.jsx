@@ -4,6 +4,7 @@ import AppHeader from "../components/common/AppHeader";
 import LoadingScreen from "../components/common/LoadingScreen";
 import BankPasswords from "../components/emailImport/BankPasswords";
 import NotificationsNotice from "../components/emailImport/NotificationsNotice";
+import { useConfirm } from "../components/common/Dialogs";
 import { getEmailImport, regenerateEmailImportAddress } from "../api/emailImport";
 import { getErrorMessage } from "../api/client";
 
@@ -36,6 +37,7 @@ function ImportStatus({ item }) {
 }
 
 function EmailImportPage() {
+  const confirm = useConfirm();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -68,13 +70,14 @@ function EmailImportPage() {
   };
 
   const regenerate = async () => {
-    if (
-      !window.confirm(
-        "Vas a tener una dirección nueva y la actual deja de funcionar. Si tenés un filtro de Gmail, vas a tener que cambiarlo. ¿Seguimos?",
-      )
-    ) {
-      return;
-    }
+    const ok = await confirm({
+      title: "¿Cambiar la dirección?",
+      message:
+        "Vas a tener una dirección nueva y la actual deja de funcionar. Si tenés un filtro de Gmail, vas a tener que cambiarlo.",
+      confirmLabel: "Cambiar dirección",
+      danger: true,
+    });
+    if (!ok) return;
     setRegenerating(true);
     try {
       setData(await regenerateEmailImportAddress());
