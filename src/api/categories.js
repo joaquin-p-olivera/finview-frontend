@@ -20,3 +20,8 @@ export const deleteCategory = async (id) => {
   return data;
 };
 
+
+export const updateCategory = async (id, category) => {
+  const { data } = await api.put(`/categories/${id}`, category);
+  return data;
+};

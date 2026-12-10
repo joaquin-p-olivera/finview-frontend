@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { getByBank, getTransactions, deleteTransaction, updateTransactionCategory } from "../api/stats";
 import { listCategories } from "../api/categories";
 import AppHeader from "../components/common/AppHeader";
@@ -78,7 +79,12 @@ function TransactionsPage() {
   const toast = useToast();
   const [currency, setCurrency] = useState("UYU");
   const [searchInput, setSearchInput] = useState("");
-  const [filters, setFilters] = useState({ search: "", startDate: "", endDate: "", category: "", bank: "" });
+  // ?categoria=<id> or ?categoria=sin opens the page filtered (links from Categorías).
+  const [searchParams] = useSearchParams();
+  const [filters, setFilters] = useState(() => {
+    const category = searchParams.get("categoria");
+    return { search: "", startDate: "", endDate: "", category: category === "sin" ? UNCATEGORIZED : category || "", bank: "" };
+  });
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
