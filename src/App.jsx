@@ -14,6 +14,7 @@ import EvolutionPage from "./pages/EvolutionPage";
 import HelpPage from "./pages/HelpPage";
 import LandingPage from "./pages/LandingPage";
 import PrivacyPage from "./pages/PrivacyPage";
+import ProfilePage from "./pages/ProfilePage";
 import PurchaseDashboardPage from "./pages/purchase/PurchaseDashboardPage";
 import PurchaseCartPage from "./pages/purchase/PurchaseCartPage";
 import PurchaseListsPage from "./pages/purchase/PurchaseListsPage";
@@ -56,6 +57,10 @@ function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/help" element={<HelpPage />} />
         <Route path="/privacidad" element={<PrivacyPage />} />
+        <Route
+          path="/perfil"
+          element={isAuthenticated ? <ProfilePage /> : <Navigate to="/login" replace />}
+        />
         <Route
           path="/onboarding"
           element={isAuthenticated ? <OnboardingPage /> : <Navigate to="/login" replace />}

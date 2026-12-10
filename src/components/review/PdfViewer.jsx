@@ -14,7 +14,7 @@ function PdfViewer({ file }) {
 
   if (!file) {
     return (
-      <p className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2 text-xs text-slate-400">
+      <p className="flex items-center gap-2 rounded-2xl border border-slate-800 bg-slate-900 px-4 py-3 text-xs text-slate-400 light:shadow-xs">
         <svg
           viewBox="0 0 20 20"
           fill="currentColor"
@@ -33,7 +33,7 @@ function PdfViewer({ file }) {
   }
 
   return (
-    <div className="h-full w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+    <div className="h-full w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs">
       {src && <iframe title="Estado de cuenta PDF" src={src} className="h-full w-full" />}
     </div>
   );

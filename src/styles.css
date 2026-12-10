@@ -1,4 +1,36 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/*
+  Look and feel (restyling, Dec 2026): Plus Jakarta Sans, rounder cards and a
+  neutral palette with a slight indigo tint. Dark is the base below; light
+  swaps it further down. The indigo-to-violet gradient (`bg-hero`) is reserved
+  for the one highlighted card of a page, so it keeps standing out.
+*/
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-lg: 0.625rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+
+  /* Neutrals for dark (the default), replacing Tailwind's slate */
+  --color-slate-50: #f4f4f8;
+  --color-slate-100: #eeeef3;
+  --color-slate-200: #e2e3ea;
+  --color-slate-300: #c9cad6;
+  --color-slate-400: #a4a6b8;
+  --color-slate-500: #7c7e94;
+  --color-slate-600: #4a4c62;
+  --color-slate-700: #303245;
+  --color-slate-800: #222433;
+  --color-slate-900: #13141f;
+  --color-slate-950: #0b0c14;
+}
+
+@utility bg-hero {
+  background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+}
 
 /*
   Light / dark theme.
@@ -28,17 +60,17 @@
   color-scheme: light;
 
   /* Neutrals: page, cards, borders, text (mirrors the slate scale) */
-  --color-slate-950: #f1f5f9;
+  --color-slate-950: #f6f6f9;
   --color-slate-900: #ffffff;
-  --color-slate-800: #e2e8f0;
-  --color-slate-700: #cbd5e1;
-  --color-slate-600: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-400: #475569;
-  --color-slate-300: #334155;
-  --color-slate-200: #1e293b;
-  --color-slate-100: #0f172a;
-  --color-slate-50: #0f172a;
+  --color-slate-800: #e8e8ef;
+  --color-slate-700: #d6d7e1;
+  --color-slate-600: #9a9cb0;
+  --color-slate-500: #6b6d80;
+  --color-slate-400: #555769;
+  --color-slate-300: #3a3c4d;
+  --color-slate-200: #23242f;
+  --color-slate-100: #15161f;
+  --color-slate-50: #15161f;
 
   /* Accent: buttons a step darker, text and links two */
   --color-indigo-200: #3730a3;
@@ -94,3 +126,47 @@ body {
   @apply bg-slate-950 text-slate-50 antialiased;
 }
 
+
+/* Phones: the bottom tab bar of AppHeader covers the end of the page, so leave room for it. */
+@media (max-width: 767px) {
+  body:has(#app-bottom-nav) {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Theme switch: the new theme grows as a circle from the theme button (View
+   Transitions API); browsers without it fade the colors instead. ThemeToggle
+   skips both when the user prefers reduced motion. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, fill 300ms ease, stroke 300ms ease !important;
+}
+
+@keyframes theme-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+.theme-icon-in {
+  animation: theme-icon-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon-in {
+    animation: none;
+  }
+}

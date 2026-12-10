@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { uploadStatement, getStatementStatus } from "../api/statements";
 import { getErrorMessage } from "../api/client";
+import AppHeader from "../components/common/AppHeader";
 
 function UploadPage() {
   const [file, setFile] = useState(null);
@@ -70,71 +71,82 @@ function UploadPage() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50">
-      <main className="mx-auto flex max-w-3xl flex-col gap-6 px-6 py-10">
+      <AppHeader />
+      <main className="mx-auto flex max-w-3xl flex-col gap-5 px-4 pt-6 pb-10 md:px-6 md:pt-8">
         <div>
-          <h1 className="text-2xl font-semibold">Subir estado de cuenta</h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Arrastrá un PDF de tu banco o selecciónalo para que Finview lo analice con IA.
-            El PDF no se guarda: se usa solo para leer las transacciones.
+          <h1 className="text-[26px] font-bold tracking-tight md:text-[32px]">Subir estado de cuenta</h1>
+          <p className="mt-1 text-sm text-slate-400 md:text-[15px]">
+            Subí el PDF de tu banco y Finview lo lee con IA. El PDF no se guarda: se usa solo para leer las transacciones.
           </p>
         </div>
-        <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/60 p-8">
-          <div className="flex flex-col items-center justify-center gap-4 text-center">
+        <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 light:shadow-xs md:p-6">
+          <label
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              handleFileChange({ target: { files: e.dataTransfer.files } });
+            }}
+            className="flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950 px-6 py-10 text-center hover:border-indigo-500/60 focus-within:border-indigo-500"
+          >
+            <input type="file" accept="application/pdf" onChange={handleFileChange} className="sr-only" />
+            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-hero text-white" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 16V4M6 10l6-6 6 6M4 20h16" />
+              </svg>
+            </span>
+            <span className="mt-4 font-semibold">{file ? "Cambiar el PDF" : "Arrastrá el PDF acá"}</span>
+            <span className="mt-1 text-sm text-slate-400">o tocá para elegirlo · solo PDF</span>
+          </label>
+          {file && (
+            <div className="mt-3 flex items-center gap-3 rounded-xl border border-slate-800 px-3 py-2.5">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-500/15 text-[10px] font-bold text-red-400">PDF</span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium">{file.name}</p>
+                <p className="text-xs text-slate-500">{Math.max(1, Math.round(file.size / 1024))} KB</p>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-emerald-400" aria-hidden="true">
+                <path d="M5 12l5 5L20 7" />
+              </svg>
+            </div>
+          )}
+          <label className="mt-4 block text-sm">
+            <span className="mb-1.5 block font-medium">Contraseña del PDF (solo si tiene)</span>
             <input
-              type="file"
-              accept="application/pdf"
-              onChange={handleFileChange}
-              className="block w-full text-sm text-slate-300 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-500 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-indigo-400"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="off"
+              placeholder="Ej. tu cédula, para Santander"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
             />
-            {file && (
-              <p className="text-xs text-slate-400">
-                Archivo seleccionado: <span className="font-medium">{file.name}</span>
-              </p>
-            )}
-            <label className="flex w-full max-w-xs flex-col gap-1 text-left text-xs text-slate-400">
-              Contraseña del PDF (solo si tiene)
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="off"
-                placeholder="Ej. tu cédula, para Santander"
-                className="rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100"
-              />
-            </label>
-            {error && <p className="text-xs text-red-400">{error}</p>}
-            <button
-              type="button"
-              onClick={handleUpload}
-              disabled={isUploading || !file}
-              className="mt-2 inline-flex items-center justify-center rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-indigo-400 disabled:opacity-60"
-            >
-              {isUploading ? "Parseando con IA..." : "Parsear con IA"}
-            </button>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 text-xs uppercase tracking-wider text-slate-500">
-          <span className="h-px flex-1 bg-slate-800" />
-          o también
-          <span className="h-px flex-1 bg-slate-800" />
-        </div>
-        <section className="flex flex-col gap-4 rounded-2xl border border-indigo-500/50 bg-indigo-500/10 p-6 sm:flex-row sm:items-center sm:gap-5">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          </label>
+          {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+          <button
+            type="button"
+            onClick={handleUpload}
+            disabled={isUploading || !file}
+            className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-full bg-indigo-500 px-5 text-sm font-semibold text-white hover:bg-indigo-400 disabled:opacity-60 sm:w-auto"
+          >
+            {isUploading ? "Leyendo el estado de cuenta..." : "Leer estado de cuenta"}
+          </button>
+        </section>
+        <section className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-5 light:shadow-xs sm:flex-row sm:items-center sm:gap-5 md:p-6">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-300">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="m3 7 9 6 9-6" />
             </svg>
           </div>
           <div className="flex-1">
             <h2 className="text-base font-semibold text-slate-50">¿Te llega por mail? Reenvialo a Finview</h2>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-slate-400">
               Reenviá el mail del banco a tu dirección de Finview y el estado de cuenta aparece listo
               para revisar, sin bajar el PDF. Con un filtro de Gmail pasa solo todos los meses.
             </p>
           </div>
           <Link
             to="/email-import"
-            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-indigo-400"
+            className="inline-flex h-10 shrink-0 items-center justify-center rounded-full border border-slate-700 px-4 text-sm font-semibold text-slate-50 hover:bg-slate-800"
           >
             Importar por mail
           </Link>

@@ -8,7 +8,7 @@ import { useAuthStore } from "../store/authStore";
 // Where people write to; without it the contact box is hidden.
 const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL;
 // When this text last changed: update it by hand with every change to the policy.
-const UPDATED = new Date(2026, 9, 13);
+const UPDATED = new Date(2026, 11, 9);
 const UPDATED_TEXT = UPDATED.toLocaleDateString("es-UY", {
   day: "numeric",
   month: "long",
@@ -19,7 +19,7 @@ const SECTIONS = [
   {
     title: "Qué guardamos",
     items: [
-      "Tu cuenta: email, nombre de usuario y tu contraseña cifrada, que nadie puede leer. Si entrás con Google, guardamos el identificador que Google le da a tu cuenta, tu email, y nada más: nunca vemos tu contraseña de Google.",
+      "Tu cuenta: email, nombre de usuario, tu nombre y apellido si los cargás, y tu contraseña cifrada, que nadie puede leer. Si entrás con Google, guardamos el identificador que Google le da a tu cuenta, tu email y tu nombre y apellido (que podés cambiar o borrar en Mi perfil), y nada más: nunca vemos tu contraseña de Google.",
       "Tus estados de cuenta ya leídos: banco, período, últimos 4 dígitos de la tarjeta, totales y cada movimiento con su categoría.",
       "Tus compras del súper: carritos, listas, productos, precios, supermercados y categorías.",
       "Si usás el import por mail: el remitente, el asunto y el nombre del archivo de cada mail que procesamos, para mostrarte el historial.",
@@ -74,10 +74,10 @@ function PrivacyPage() {
         <header className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 md:px-6 md:py-4">
           <Logo />
           <div className="flex items-center gap-2">
-            <ThemeToggle variant="icon" />
+            <ThemeToggle />
             <Link
               to="/login"
-              className="rounded-md bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-400"
+              className="rounded-full bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-400"
             >
               Iniciar sesión
             </Link>
@@ -97,7 +97,7 @@ function PrivacyPage() {
         {SECTIONS.map((section) => (
           <section
             key={section.title}
-            className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 md:p-6"
+            className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-5 md:p-6"
           >
             <h2 className="mb-3 font-semibold">{section.title}</h2>
             <ul className="list-disc space-y-2 pl-5 text-sm text-slate-400 marker:text-slate-600">

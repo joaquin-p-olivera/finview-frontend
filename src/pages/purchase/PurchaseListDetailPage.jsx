@@ -187,7 +187,7 @@ function PurchaseListDetailPage() {
           <button
             type="submit"
             disabled={adding}
-            className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-50"
+            className="rounded-full bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-50"
           >
             {adding ? "Agregando..." : "Agregar"}
           </button>
@@ -195,7 +195,7 @@ function PurchaseListDetailPage() {
 
         {/* Items List */}
         {totalCount === 0 ? (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-8 text-center text-slate-400">
+          <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-8 text-center text-slate-400">
             No hay productos en esta lista. Agregá uno arriba.
           </div>
         ) : (
@@ -276,7 +276,7 @@ function PurchaseListDetailPage() {
               <button
                 onClick={handleAddToCartSingle}
                 disabled={!modalData.price}
-                className="flex-1 rounded-lg bg-emerald-600 py-2 text-white hover:bg-emerald-500 disabled:opacity-50"
+                className="flex-1 rounded-full bg-emerald-600 py-2 text-white hover:bg-emerald-500 disabled:opacity-50"
               >
                 Agregar
               </button>

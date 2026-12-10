@@ -1,6 +1,6 @@
 // Finview's mark (a magnifying glass over a rising line) next to the name.
 // The same drawing is public/favicon.svg.
-function Logo() {
+function Logo({ showName = true }) {
   return (
     <span className="flex items-center gap-2">
       <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
@@ -16,9 +16,11 @@ function Logo() {
           strokeLinejoin="round"
         />
       </svg>
+      {showName && (
       <span className="text-lg font-bold tracking-tight text-slate-50">
         Fin<span className="text-indigo-400">view</span>
       </span>
+      )}
     </span>
   );
 }

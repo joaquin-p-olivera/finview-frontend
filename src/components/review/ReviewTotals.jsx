@@ -32,13 +32,13 @@ function ReviewTotals({ rows }) {
       {totals.map(([currency, { total, count }]) => (
         <div
           key={currency}
-          className="min-w-44 rounded-xl border border-slate-800 bg-slate-900 px-4 py-2.5"
+          className="min-w-40 flex-1 rounded-2xl border border-slate-800 bg-slate-900 px-4 py-3 light:shadow-xs sm:flex-none"
         >
-          <p className="text-[11px] uppercase tracking-wide text-slate-400">
+          <p className="text-xs text-slate-400">
             {LABELS[currency] || currency}
           </p>
-          <p className="mt-0.5 text-lg font-semibold text-slate-50">{formatAmount(total, currency)}</p>
-          <p className="text-[11px] text-slate-500">
+          <p className="mt-0.5 text-lg font-bold tabular-nums text-slate-50">{formatAmount(total, currency)}</p>
+          <p className="text-xs text-slate-500">
             {count} {count === 1 ? "movimiento" : "movimientos"}
           </p>
         </div>

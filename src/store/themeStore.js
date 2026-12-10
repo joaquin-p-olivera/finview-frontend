@@ -6,7 +6,7 @@ import { create } from "zustand";
 // theme; this store keeps it in sync afterwards.
 export const THEME_KEY = "finview-theme";
 const PREFERENCES = ["light", "dark", "system"];
-const THEME_COLORS = { light: "#f1f5f9", dark: "#020617" };
+const THEME_COLORS = { light: "#f6f6f9", dark: "#0b0c14" };
 
 const media = typeof window !== "undefined" && window.matchMedia
   ? window.matchMedia("(prefers-color-scheme: light)")

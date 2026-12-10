@@ -103,7 +103,7 @@ function PurchaseListsPage() {
           <button
             type="submit"
             disabled={creating}
-            className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-50"
+            className="rounded-full bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-50"
           >
             {creating ? "Creando..." : "Crear Lista"}
           </button>
@@ -111,7 +111,7 @@ function PurchaseListsPage() {
 
         {/* Lists */}
         {lists.length === 0 ? (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-8 text-center text-slate-400">
+          <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-8 text-center text-slate-400">
             No tenés listas de compras. Creá una arriba.
           </div>
         ) : (
@@ -119,7 +119,7 @@ function PurchaseListsPage() {
             {lists.map((list) => (
               <li
                 key={list.id}
-                className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-4"
+                className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-4"
               >
                 <Link to={`/purchase/lists/${list.id}`} className="flex-1">
                   <p className="font-medium text-lg">{list.name}</p>

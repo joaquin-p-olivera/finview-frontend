@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
+import { useChartTheme } from "../../theme/chartTheme";
 import {
   getPurchaseCart,
   completeCart,
@@ -23,7 +24,18 @@ import {
   writeCache,
 } from "../../offline/purchaseOffline";
 
+// Category chip: a tint of the category color with the color as text, or
+// solid when selected (to pick the category of the next product).
+// `shade` (from useChartTheme) darkens the color in light mode so the text reads on white.
+function chipStyle(color, selected = false, shade = (x) => x) {
+  const c = shade(/^#[0-9a-f]{6}$/i.test(color || "") ? color : "#6366f1");
+  return selected
+    ? { backgroundColor: c, color: "#fff" }
+    : { backgroundColor: `${c}26`, color: c, boxShadow: `inset 0 0 0 1px ${c}40` };
+}
+
 function PurchaseCartPage() {
+  const ct = useChartTheme();
   const { id } = useParams();
   const navigate = useNavigate();
   // The last copy the server returned opens the page instantly, even without
@@ -184,21 +196,20 @@ function PurchaseCartPage() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50">
-      <header className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
-        <div className="flex items-center gap-4">
-          <Link to="/purchase" className="text-lg font-semibold hover:text-indigo-400">← Volver</Link>
-          <div>
-            <h1 className="text-lg font-semibold">{cart.store_name || "Carrito de Compras"}</h1>
-            <p className="text-xs text-slate-400">{cart.items?.length || 0} productos</p>
-          </div>
-        </div>
+      <header className="flex items-center justify-between gap-3 px-4 pt-4 md:px-6 md:pt-5">
+        <Link
+          to="/purchase"
+          className="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900 px-3 py-1.5 text-sm font-medium text-slate-400 hover:text-slate-50"
+        >
+          <span aria-hidden="true">←</span> Compras
+        </Link>
         {cart.is_active ? (
           <button
             onClick={handleComplete}
             disabled={completing}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
+            className="hidden rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50 md:inline-flex"
           >
-            {completing ? "Finalizando..." : "Finalizar Compra"}
+            {completing ? "Finalizando..." : "Finalizar compra"}
           </button>
         ) : (
           <span className="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-400">
@@ -207,15 +218,19 @@ function PurchaseCartPage() {
         )}
       </header>
 
-      <main className="mx-auto max-w-3xl px-6 py-8">
+      <main className="mx-auto max-w-3xl px-4 pt-5 pb-8 md:px-6">
+        <div className="mb-5">
+          <h1 className="text-[26px] font-bold tracking-tight md:text-[32px]">{cart.store_name || "Carrito de compras"}</h1>
+          <p className="mt-1 text-sm text-slate-400">{cart.items?.length || 0} productos</p>
+        </div>
         <SyncBanner pending={pending} stale={stale} />
 
         {/* Add Item Form */}
         {cart.is_active && (
-        <form onSubmit={handleAddItem} className="mb-8 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
-          <h2 className="mb-4 text-lg font-semibold">Agregar Producto</h2>
-          <div className="grid gap-4 sm:grid-cols-5">
-            <div className="relative sm:col-span-2">
+        <form onSubmit={handleAddItem} className="mb-5 rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs p-6">
+          <h2 className="mb-4 text-base font-bold">Agregar producto</h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            <div className="relative col-span-2">
               <input
                 type="text"
                 placeholder="Producto"
@@ -228,7 +243,7 @@ function PurchaseCartPage() {
                 // Delayed so a tap on a suggestion lands before the list closes.
                 onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
                 autoComplete="off"
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
                 required
               />
               {showSuggestions && suggestions.length > 0 && (
@@ -271,7 +286,7 @@ function PurchaseCartPage() {
               step="0.01"
               value={newItem.price}
               onChange={(e) => setNewItem((p) => ({ ...p, price: e.target.value }))}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+              className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
               required={selectedProduct?.last_price == null}
             />
             <input
@@ -280,11 +295,11 @@ function PurchaseCartPage() {
               min="1"
               value={newItem.quantity}
               onChange={(e) => setNewItem((p) => ({ ...p, quantity: e.target.value }))}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
+              className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden"
             />
             <button
               type="submit"
-              className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400"
+              className="col-span-2 rounded-full bg-indigo-500 px-4 py-2.5 sm:col-span-1 text-sm font-medium text-white hover:bg-indigo-400"
             >
               Agregar
             </button>
@@ -296,10 +311,9 @@ function PurchaseCartPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => setNewItem((p) => ({ ...p, category_id: cat.id }))}
-                  className={`rounded-full px-2 py-1 text-xs transition ${
-                    newItem.category_id === cat.id ? "ring-2 ring-slate-50" : ""
-                  }`}
-                  style={{ backgroundColor: cat.color || "#6366f1" }}
+                  aria-pressed={newItem.category_id === cat.id}
+                  className="rounded-full px-2.5 py-1 text-xs font-medium transition"
+                  style={chipStyle(cat.color, newItem.category_id === cat.id, ct.color)}
                 >
                   {cat.name}
                 </button>
@@ -310,7 +324,7 @@ function PurchaseCartPage() {
         )}
 
         {/* Items List */}
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+        <div className="rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs overflow-hidden">
           {cart.items?.length === 0 ? (
             <div className="p-8 text-center text-slate-400">
               No hay productos en el carrito
@@ -350,7 +364,7 @@ function PurchaseCartPage() {
                           price: parseFloat(document.getElementById(`edit-price-${item.id}`).value),
                           quantity: parseInt(document.getElementById(`edit-qty-${item.id}`).value),
                         })}
-                        className="rounded-lg bg-emerald-600 px-3 py-2 text-sm sm:py-1 sm:text-xs"
+                        className="rounded-full bg-emerald-600 px-3 py-2 text-sm sm:py-1 sm:text-xs"
                       >
                         Guardar
                       </button>
@@ -363,27 +377,27 @@ function PurchaseCartPage() {
                     </div>
                   ) : (
                     <>
-                      <div className="flex-1">
+                      <div className="min-w-0 flex-1">
                         <p className="font-medium">{item.product_name}</p>
-                        <div className="flex items-center gap-2 text-sm text-slate-400">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-400">
                           {item.category_name && (
                             <span
-                              className="rounded-full px-2 py-0.5 text-xs"
-                              style={{ backgroundColor: categories.find(c => c.name === item.category_name)?.color || "#6366f1" }}
+                              className="rounded-full px-2 py-0.5 text-xs font-medium"
+                              style={chipStyle(categories.find(c => c.name === item.category_name)?.color, false, ct.color)}
                             >
                               {item.category_name}
                             </span>
                           )}
-                          <span>x{item.quantity}</span>
+                          <span className="whitespace-nowrap tabular-nums">{item.quantity} × {formatCurrency(item.price)}</span>
                           {item.pending && (
                             <span className="text-xs text-amber-300">Sin enviar</span>
                           )}
                         </div>
                       </div>
-                      <div className="flex items-center gap-4">
-                        <p className="font-semibold">{formatCurrency(item.price * item.quantity)}</p>
+                      <div className="ml-3 flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-4">
+                        <p className="font-semibold tabular-nums">{formatCurrency(item.price * item.quantity)}</p>
                         {cart.is_active && (
-                          <>
+                          <div className="flex gap-3 sm:gap-4">
                             <button
                               onClick={() => setEditingItem(item.id)}
                               className="text-sm text-slate-400 hover:text-slate-50"
@@ -396,7 +410,7 @@ function PurchaseCartPage() {
                             >
                               Eliminar
                             </button>
-                          </>
+                          </div>
                         )}
                       </div>
                     </>
@@ -407,10 +421,21 @@ function PurchaseCartPage() {
           )}
         </div>
 
-        {/* Total */}
-        <div className="mt-6 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-6">
-          <span className="text-lg">Total</span>
-          <span className="text-4xl font-bold text-emerald-400">{formatCurrency(cart.total)}</span>
+        {/* Total: the page's highlighted card. On phones it stays at the bottom with "Finalizar". */}
+        <div className="sticky bottom-3 mt-5 flex items-center justify-between gap-4 rounded-2xl bg-hero p-5 text-white shadow-lg shadow-indigo-950/30 md:static md:p-6 md:shadow-none">
+          <div>
+            <p className="text-sm text-white/80">Total</p>
+            <p className="text-3xl font-bold tabular-nums md:text-4xl">{formatCurrency(cart.total)}</p>
+          </div>
+          {cart.is_active && (
+            <button
+              onClick={handleComplete}
+              disabled={completing}
+              className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-[#4338ca] hover:bg-white/90 disabled:opacity-60 md:hidden"
+            >
+              {completing ? "Finalizando..." : "Finalizar"}
+            </button>
+          )}
         </div>
       </main>
     </div>

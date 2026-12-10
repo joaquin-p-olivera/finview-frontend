@@ -58,3 +58,9 @@ export const getCategoryTrends = async (months = 6, currency, bank) => {
   });
   return data;
 };
+
+// categoryId null removes the category
+export const updateTransactionCategory = async (id, categoryId) => {
+  const { data } = await api.patch(`/transactions/${id}`, { category_id: categoryId });
+  return data;
+};
