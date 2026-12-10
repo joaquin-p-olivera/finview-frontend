@@ -157,7 +157,7 @@ function LandingPage() {
         <nav className="hidden items-center gap-6 text-sm text-slate-400 md:flex">
           <a href="#como-funciona" className="hover:text-slate-50">Cómo funciona</a>
           <a href="#que-ves" className="hover:text-slate-50">Qué te muestra</a>
-          <Link to="/privacidad" className="hover:text-slate-50">Privacidad</Link>
+          <Link to="/privacy" className="hover:text-slate-50">Privacidad</Link>
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
@@ -259,7 +259,7 @@ function LandingPage() {
         <Logo />
         <div className="flex gap-5">
           <Link to="/help" className="hover:text-slate-300">Ayuda</Link>
-          <Link to="/privacidad" className="hover:text-slate-300">Privacidad</Link>
+          <Link to="/privacy" className="hover:text-slate-300">Privacidad</Link>
         </div>
       </footer>
     </div>

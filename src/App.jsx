@@ -55,11 +55,15 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/help" element={<HelpPage />} />
-        <Route path="/privacidad" element={<PrivacyPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route
-          path="/perfil"
+          path="/profile"
           element={isAuthenticated ? <ProfilePage /> : <Navigate to="/login" replace />}
         />
+        {/* Old Spanish paths, kept so saved links (and the privacy policy URL
+            of the Google consent screen) keep working. */}
+        <Route path="/privacidad" element={<Navigate to="/privacy" replace />} />
+        <Route path="/perfil" element={<Navigate to="/profile" replace />} />
         <Route
           path="/onboarding"
           element={isAuthenticated ? <OnboardingPage /> : <Navigate to="/login" replace />}
