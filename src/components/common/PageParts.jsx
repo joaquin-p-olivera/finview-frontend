@@ -13,9 +13,9 @@ export function PageTitle({ title, subtitle, children }) {
   );
 }
 
-export function Card({ title, action, className = "", padding = "p-5 md:p-6", children }) {
+export function Card({ title, action, className = "", padding = "p-5 md:p-6", children, ...rest }) {
   return (
-    <section className={`rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs ${padding} ${className}`}>
+    <section {...rest} className={`rounded-2xl border border-slate-800 bg-slate-900 light:shadow-xs ${padding} ${className}`}>
       {(title || action) && (
         <div className="mb-3 flex items-baseline justify-between gap-3">
           <h2 className="text-base font-bold">{title}</h2>
@@ -77,6 +77,12 @@ export const ICONS = {
   store: "M3 9 4.5 4h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6",
   chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
   x: "M6 6l12 12M18 6 6 18",
+  plus: "M12 5v14M5 12h14",
+  check: "M5 12.5 10 17 19 7",
+  pencil: "M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4",
+  merge: "M6 3v6a6 6 0 0 0 6 6h6M15 12l3 3-3 3M6 21v-3",
+  sparkle: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6",
+  arrowR: "M5 12h14M13 6l6 6-6 6",
 };
 
 // Pill-shaped native <select> (keeps the OS picker on phones).
@@ -97,3 +103,43 @@ export function PillSelect({ value, onChange, label, children, active, className
     </span>
   );
 }
+
+// Section links of Compras, shown as the header's second row on its pages.
+export const PURCHASE_LINKS = [
+  { to: "/purchase/lists", label: "Listas" },
+  { to: "/purchase/products", label: "Productos" },
+  { to: "/purchase/stores", label: "Supermercados" },
+  { to: "/purchase/analysis", label: "Análisis" },
+];
+
+export function ProgressBar({ pct, color = "var(--color-indigo-500)", className = "mt-1.5" }) {
+  return (
+    <div className={`h-1.5 rounded-full bg-slate-800 ${className}`}>
+      <div className="h-1.5 rounded-full" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: color }} />
+    </div>
+  );
+}
+
+// Round icon-only button (edit, delete...). `label` is read by screen readers.
+export function IconButton({ d, label, onClick, danger, disabled }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      title={label}
+      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-slate-800 disabled:opacity-50 ${
+        danger ? "hover:text-red-400" : "hover:text-slate-50"
+      }`}
+    >
+      <Icon d={d} size={16} />
+    </button>
+  );
+}
+
+// Pill-shaped text input used by the add forms.
+export const INPUT_CLASS =
+  "min-w-0 rounded-full border border-slate-800 bg-slate-950 px-4 py-2.5 text-sm text-slate-50 placeholder-slate-500 focus:border-indigo-500 focus:outline-hidden";
+export const BUTTON_CLASS =
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-400 disabled:opacity-50";
