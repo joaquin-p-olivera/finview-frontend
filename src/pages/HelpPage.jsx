@@ -28,7 +28,7 @@ function HelpPage() {
         <header className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 md:px-6 md:py-4">
           <Logo />
           <div className="flex items-center gap-2">
-            <ThemeToggle variant="icon" />
+            <ThemeToggle />
             <Link
               to="/login"
               className="rounded-full bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-400"

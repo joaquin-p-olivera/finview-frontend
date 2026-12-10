@@ -160,7 +160,7 @@ function LandingPage() {
           <Link to="/privacidad" className="hover:text-slate-50">Privacidad</Link>
         </nav>
         <div className="flex items-center gap-2">
-          <ThemeToggle variant="icon" />
+          <ThemeToggle />
           <Link
             to="/login"
             className="inline-flex h-9 items-center rounded-full border border-slate-700 bg-slate-900 px-4 text-sm font-medium text-slate-50 hover:bg-slate-800"
