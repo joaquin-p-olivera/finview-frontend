@@ -14,6 +14,7 @@ import { getErrorMessage } from "../../api/client";
 import { cacheKeys, writeCache } from "../../offline/purchaseOffline";
 import { matchesProduct } from "./productSearch";
 import AppHeader from "../../components/common/AppHeader";
+import { useAlert, useConfirm, useToast } from "../../components/common/Dialogs";
 import LoadingScreen from "../../components/common/LoadingScreen";
 import { Card, Icon, ICONS, IconButton, INPUT_CLASS, PageTitle, PURCHASE_LINKS } from "../../components/common/PageParts";
 import { useChartTheme } from "../../theme/chartTheme";
@@ -94,6 +95,9 @@ function Stat({ label, value, tone, children, className = "" }) {
 }
 
 function PurchaseProductsPage() {
+  const confirm = useConfirm();
+  const alert = useAlert();
+  const toast = useToast();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [unlinked, setUnlinked] = useState(0);
@@ -135,10 +139,13 @@ function PurchaseProductsPage() {
     setLinking(true);
     try {
       const result = await linkPurchaseItemsToProducts();
-      alert(`Listo: ${result.linked_items} productos de tus carritos agrupados en ${result.created_products} productos nuevos.`);
+      await alert({
+        title: "Historial agrupado",
+        message: `${result.linked_items} productos de tus carritos agrupados en ${result.created_products} productos nuevos.`,
+      });
       fetchData();
     } catch (err) {
-      alert(getErrorMessage(err, "No se pudo agrupar el historial"));
+      toast.error(getErrorMessage(err, "No se pudo agrupar el historial"));
     } finally {
       setLinking(false);
     }
@@ -151,10 +158,10 @@ function PurchaseProductsPage() {
       const lines = [`${result.categorized} productos categorizados.`];
       if (result.new_categories.length > 0) lines.push(`Categorías nuevas: ${result.new_categories.join(", ")}.`);
       if (result.suggestions > 0) lines.push(`${result.suggestions} sugerencias para revisar.`);
-      alert(lines.join("\n"));
+      await alert({ title: "Categorización lista", message: lines.join("\n") });
       fetchData();
     } catch (err) {
-      alert(getErrorMessage(err, "No se pudo categorizar con IA"));
+      toast.error(getErrorMessage(err, "No se pudo categorizar con IA"));
     } finally {
       setCategorizing(false);
     }
@@ -164,7 +171,7 @@ function PurchaseProductsPage() {
     try {
       replaceProduct(await dismissPurchaseProductSuggestion(product.id));
     } catch (err) {
-      alert(getErrorMessage(err, "No se pudo descartar la sugerencia"));
+      toast.error(getErrorMessage(err, "No se pudo descartar la sugerencia"));
     }
   };
 
@@ -172,7 +179,7 @@ function PurchaseProductsPage() {
     try {
       replaceProduct(await updatePurchaseProduct(product.id, { category_id: categoryId || null }));
     } catch (err) {
-      alert(getErrorMessage(err, "No se pudo cambiar la categoría"));
+      toast.error(getErrorMessage(err, "No se pudo cambiar la categoría"));
     }
   };
 
@@ -183,20 +190,25 @@ function PurchaseProductsPage() {
       replaceProduct(await updatePurchaseProduct(editingId, { name: editingName.trim() }));
       setEditingId(null);
     } catch (err) {
-      alert(getErrorMessage(err, "No se pudo renombrar el producto"));
+      toast.error(getErrorMessage(err, "No se pudo renombrar el producto"));
     }
   };
 
   const handleMerge = async (product, intoId) => {
     const target = products.find((p) => p.id === intoId);
     if (!target) return;
-    if (!confirm(`¿Unir "${product.name}" con "${target.name}"? Sus compras pasan a "${target.name}".`)) return;
+    const ok = await confirm({
+      title: `¿Unir "${product.name}" con "${target.name}"?`,
+      message: `Sus compras pasan a "${target.name}".`,
+      confirmLabel: "Unir",
+    });
+    if (!ok) return;
     try {
       await mergePurchaseProduct(product.id, intoId);
       setMergingId(null);
       fetchData();
     } catch (err) {
-      alert(getErrorMessage(err, "No se pudieron unir los productos"));
+      toast.error(getErrorMessage(err, "No se pudieron unir los productos"));
     }
   };
 

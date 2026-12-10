@@ -20,12 +20,14 @@ import {
   writeCache,
 } from "../../offline/purchaseOffline";
 import AppHeader from "../../components/common/AppHeader";
+import { useToast } from "../../components/common/Dialogs";
 import { Card, Icon, ICONS, Initial, PageTitle, PURCHASE_LINKS } from "../../components/common/PageParts";
 import { useChartTheme } from "../../theme/chartTheme";
 
 const NEW_STORE = "__new__";
 
 function PurchaseDashboardPage() {
+  const toast = useToast();
   const navigate = useNavigate();
   // The last data the server returned opens the page instantly and without
   // signal; it's refreshed in the background.
@@ -103,7 +105,7 @@ function PurchaseDashboardPage() {
       setNewCartName("");
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.detail || "Error al crear carrito");
+      toast.error(err.response?.data?.detail || "Error al crear carrito");
     } finally {
       setCreatingCart(false);
     }

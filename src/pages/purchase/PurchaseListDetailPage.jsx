@@ -7,6 +7,7 @@ import {
   getActiveCart,
 } from "../../api/purchase";
 import AppHeader from "../../components/common/AppHeader";
+import { useAlert, useToast } from "../../components/common/Dialogs";
 import LoadingScreen from "../../components/common/LoadingScreen";
 import {
   BUTTON_CLASS,
@@ -76,6 +77,8 @@ function ItemRow({ item, onToggle, onDelete }) {
 }
 
 function PurchaseListDetailPage() {
+  const alert = useAlert();
+  const toast = useToast();
   const { id } = useParams();
   const navigate = useNavigate();
   // Saved copies open the list without signal; see PurchaseCartPage.
@@ -149,7 +152,7 @@ function PurchaseListDetailPage() {
       setNewItem({ product_name: "", quantity: "" });
       fetchData();
     } catch (err) {
-      alert(getErrorMessage(err, "Error al agregar item"));
+      toast.error(getErrorMessage(err, "Error al agregar item"));
     } finally {
       setAdding(false);
     }
@@ -157,7 +160,7 @@ function PurchaseListDetailPage() {
 
   const handleOpenModal = (item) => {
     if (!activeCart) {
-      alert("No hay un carrito en curso. Empezá uno en Compras.");
+      alert({ title: "No hay un carrito en curso", message: "Empezá uno en Compras para ir sumando los productos de la lista." });
       return;
     }
     if (item.is_checked) {
@@ -187,7 +190,7 @@ function PurchaseListDetailPage() {
       await deleteListItem(id, itemId);
       fetchData();
     } catch (err) {
-      alert("Error al eliminar item");
+      toast.error("No se pudo eliminar el producto.");
     }
   };
 

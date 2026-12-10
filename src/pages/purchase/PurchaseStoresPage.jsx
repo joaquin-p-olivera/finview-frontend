@@ -12,6 +12,7 @@ import {
 } from "../../api/purchase";
 import { getErrorMessage } from "../../api/client";
 import AppHeader from "../../components/common/AppHeader";
+import { useConfirm, useToast } from "../../components/common/Dialogs";
 import LoadingScreen from "../../components/common/LoadingScreen";
 import {
   BUTTON_CLASS,
@@ -75,6 +76,8 @@ function RenameForm({ value, onChange, onSubmit, onCancel, children }) {
 }
 
 function StoresCard({ stores, reload }) {
+  const confirm = useConfirm();
+  const toast = useToast();
   const [newName, setNewName] = useState("");
   const [creating, setCreating] = useState(false);
   const [editingId, setEditingId] = useState(null);
@@ -89,7 +92,7 @@ function StoresCard({ stores, reload }) {
       setNewName("");
       reload();
     } catch (err) {
-      alert(getErrorMessage(err, "No se pudo agregar el supermercado"));
+      toast.error(getErrorMessage(err, "No se pudo agregar el supermercado"));
     } finally {
       setCreating(false);
     }
@@ -103,17 +106,23 @@ function StoresCard({ stores, reload }) {
       setEditingId(null);
       reload();
     } catch (err) {
-      alert(getErrorMessage(err, "No se pudo renombrar el supermercado"));
+      toast.error(getErrorMessage(err, "No se pudo renombrar el supermercado"));
     }
   };
 
   const handleDelete = async (store) => {
-    if (!confirm(`¿Eliminar "${store.name}"? Los carritos anteriores conservan su nombre.`)) return;
+    const ok = await confirm({
+      title: `¿Eliminar "${store.name}"?`,
+      message: "Los carritos anteriores conservan su nombre.",
+      confirmLabel: "Eliminar",
+      danger: true,
+    });
+    if (!ok) return;
     try {
       await deletePurchaseStore(store.id);
       reload();
     } catch (err) {
-      alert("No se pudo eliminar el supermercado");
+      toast.error("No se pudo eliminar el supermercado.");
     }
   };
 
@@ -181,6 +190,8 @@ function StoresCard({ stores, reload }) {
 }
 
 function CategoriesCard({ categories, reload }) {
+  const confirm = useConfirm();
+  const toast = useToast();
   const ct = useChartTheme();
   const [newCategory, setNewCategory] = useState({ name: "", color: COLORS[0] });
   const [creating, setCreating] = useState(false);
@@ -197,7 +208,7 @@ function CategoriesCard({ categories, reload }) {
       setShowColors(false);
       reload();
     } catch (err) {
-      alert(getErrorMessage(err, "No se pudo crear la categoría"));
+      toast.error(getErrorMessage(err, "No se pudo crear la categoría"));
     } finally {
       setCreating(false);
     }
@@ -211,20 +222,23 @@ function CategoriesCard({ categories, reload }) {
       setEditing(null);
       reload();
     } catch (err) {
-      alert(getErrorMessage(err, "No se pudo cambiar la categoría"));
+      toast.error(getErrorMessage(err, "No se pudo cambiar la categoría"));
     }
   };
 
   const handleDelete = async (category) => {
-    const used = category.products_count
-      ? ` Sus ${category.products_count} productos quedan sin categoría.`
-      : "";
-    if (!confirm(`¿Eliminar la categoría "${category.name}"?${used}`)) return;
+    const ok = await confirm({
+      title: `¿Eliminar la categoría "${category.name}"?`,
+      message: category.products_count ? `Sus ${category.products_count} productos quedan sin categoría.` : undefined,
+      confirmLabel: "Eliminar",
+      danger: true,
+    });
+    if (!ok) return;
     try {
       await deletePurchaseCategory(category.id);
       reload();
     } catch (err) {
-      alert("No se pudo eliminar la categoría");
+      toast.error("No se pudo eliminar la categoría.");
     }
   };
 

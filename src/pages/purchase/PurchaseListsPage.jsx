@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { listPurchaseLists, createPurchaseList, deletePurchaseList } from "../../api/purchase";
 import AppHeader from "../../components/common/AppHeader";
+import { useConfirm, useToast } from "../../components/common/Dialogs";
 import LoadingScreen from "../../components/common/LoadingScreen";
 import {
   BUTTON_CLASS,
@@ -59,6 +60,8 @@ function ListCard({ list, onDelete }) {
 }
 
 function PurchaseListsPage() {
+  const confirm = useConfirm();
+  const toast = useToast();
   const navigate = useNavigate();
   const [lists, setLists] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -88,18 +91,24 @@ function PurchaseListsPage() {
       const created = await createPurchaseList({ name: newListName.trim() });
       navigate(`/purchase/lists/${created.id}`);
     } catch (err) {
-      alert("No se pudo crear la lista.");
+      toast.error("No se pudo crear la lista.");
       setCreating(false);
     }
   };
 
   const handleDeleteList = async (list) => {
-    if (!confirm(`¿Eliminar la lista "${list.name}"?`)) return;
+    const ok = await confirm({
+      title: `¿Eliminar la lista "${list.name}"?`,
+      message: "Se borran también sus productos.",
+      confirmLabel: "Eliminar",
+      danger: true,
+    });
+    if (!ok) return;
     try {
       await deletePurchaseList(list.id);
       fetchData();
     } catch (err) {
-      alert("No se pudo eliminar la lista.");
+      toast.error("No se pudo eliminar la lista.");
     }
   };
 
