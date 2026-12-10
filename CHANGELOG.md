@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- New look, fourth part: the Compras sub-pages. Listas as cards with the first items and how many are already in the cart; a list grouped by product category with a highlighted progress card and big circles to tick at the store; Productos with counters (uncategorized with "Categorizar con IA", to review), filters by category, and a table with last price and where it sits in the range paid; Supermercados and the product categories on one page (`/purchase/categories` now opens it at `#categorias`), with carts or products per row and category colors editable; and "Totales del súper" with the total on the highlighted card, the change against the previous period, months in gray with the latest highlighted, stores as bars and the carts list. Needs [finview-backend#99](https://github.com/joaquin-p-olivera/finview-backend/pull/99). (PRLINK)
+
 ## [1.16.0] - 10 Dec 2026
 
 ### Added

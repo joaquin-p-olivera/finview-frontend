@@ -19,7 +19,6 @@ import PurchaseDashboardPage from "./pages/purchase/PurchaseDashboardPage";
 import PurchaseCartPage from "./pages/purchase/PurchaseCartPage";
 import PurchaseListsPage from "./pages/purchase/PurchaseListsPage";
 import PurchaseListDetailPage from "./pages/purchase/PurchaseListDetailPage";
-import PurchaseCategoriesPage from "./pages/purchase/PurchaseCategoriesPage";
 import PurchaseStatsPage from "./pages/purchase/PurchaseStatsPage";
 import PurchaseStoresPage from "./pages/purchase/PurchaseStoresPage";
 import PurchaseProductsPage from "./pages/purchase/PurchaseProductsPage";
@@ -115,7 +114,7 @@ function App() {
         />
         <Route
           path="/purchase/categories"
-          element={isAuthenticated ? <PurchaseCategoriesPage /> : <Navigate to="/login" replace />}
+          element={isAuthenticated ? <Navigate to="/purchase/stores#categorias" replace /> : <Navigate to="/login" replace />}
         />
         <Route
           path="/purchase/stores"
