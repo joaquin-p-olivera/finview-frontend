@@ -15,6 +15,7 @@ import HelpPage from "./pages/HelpPage";
 import LandingPage from "./pages/LandingPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import ProfilePage from "./pages/ProfilePage";
+import NotFoundPage from "./pages/NotFoundPage";
 import PurchaseDashboardPage from "./pages/purchase/PurchaseDashboardPage";
 import PurchaseCartPage from "./pages/purchase/PurchaseCartPage";
 import PurchaseListsPage from "./pages/purchase/PurchaseListsPage";
@@ -136,6 +137,8 @@ function App() {
           path="/purchase/stats"
           element={isAuthenticated ? <PurchaseStatsPage /> : <Navigate to="/login" replace />}
         />
+        {/* Anything else: a 404 page instead of an empty screen. */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </div>
   );
