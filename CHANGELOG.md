@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A 404 page for addresses that don't exist, instead of an empty dark screen: the logo's magnifying glass, the address that was asked for and a way out (the dashboard or back when logged in, the home or the login when not), in both themes and on phones. ([#131](https://github.com/joaquin-p-olivera/finview-frontend/pull/131))
+
 ### Changed
 
 - The privacy and profile pages moved to English paths like the rest of the app: `/privacy` and `/profile`. The old `/privacidad` and `/perfil` redirect to them, so saved links and the privacy policy link of the Google sign-in consent screen keep working. ([#130](https://github.com/joaquin-p-olivera/finview-frontend/pull/130))
