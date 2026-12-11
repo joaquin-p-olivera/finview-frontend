@@ -126,7 +126,7 @@ function RegisterPage() {
         </p>
         <p className="mt-2 text-center text-xs text-slate-500">
           Al crear tu cuenta aceptás la{" "}
-          <Link to="/privacidad" className="text-slate-400 underline hover:text-slate-200">
+          <Link to="/privacy" className="text-slate-400 underline hover:text-slate-200">
             política de privacidad
           </Link>
           .

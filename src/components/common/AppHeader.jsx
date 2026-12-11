@@ -92,10 +92,10 @@ function AvatarMenu({ username, avatarName, onLogout }) {
       {open && (
         <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border border-slate-800 bg-slate-900 p-1 shadow-lg">
           <p className="truncate px-3 pt-2 pb-2 text-sm text-slate-400">{username}</p>
-          <Link role="menuitem" to="/perfil" className="flex rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-800">
+          <Link role="menuitem" to="/profile" className="flex rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-800">
             Mi perfil
           </Link>
-          <Link role="menuitem" to="/privacidad" className="flex rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-800">
+          <Link role="menuitem" to="/privacy" className="flex rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-800">
             Privacidad
           </Link>
           <button role="menuitem" type="button" onClick={onLogout} className="flex w-full rounded-lg px-3 py-2 text-left text-sm text-slate-300 hover:bg-slate-800">
@@ -235,7 +235,7 @@ function AppHeader({ links = [] }) {
             <ThemeToggle variant="segmented" />
           </div>
           <div className="flex items-center gap-3 px-3 pt-1 pb-1">
-            <Link to="/perfil" onClick={() => setMoreOpen(false)} className="flex min-w-0 flex-1 items-center gap-3 rounded-xl hover:opacity-90">
+            <Link to="/profile" onClick={() => setMoreOpen(false)} className="flex min-w-0 flex-1 items-center gap-3 rounded-xl hover:opacity-90">
               <Avatar name={avatarName} size={32} />
               <span className="min-w-0 flex-1 truncate text-sm text-slate-400">{username}</span>
             </Link>
@@ -244,10 +244,10 @@ function AppHeader({ links = [] }) {
             </button>
           </div>
           <div className="mt-2 flex gap-4 px-3 pb-1 text-xs">
-            <Link to="/perfil" onClick={() => setMoreOpen(false)} className="text-slate-400 hover:text-slate-200">
+            <Link to="/profile" onClick={() => setMoreOpen(false)} className="text-slate-400 hover:text-slate-200">
               Mi perfil
             </Link>
-            <Link to="/privacidad" onClick={() => setMoreOpen(false)} className="text-slate-500 hover:text-slate-300">
+            <Link to="/privacy" onClick={() => setMoreOpen(false)} className="text-slate-500 hover:text-slate-300">
               Privacidad
             </Link>
           </div>

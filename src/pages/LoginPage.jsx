@@ -95,7 +95,7 @@ function LoginPage() {
             ¿Qué es Finview?
           </Link>
           <span className="mx-2 text-slate-600">·</span>
-          <Link to="/privacidad" className="hover:text-slate-200">
+          <Link to="/privacy" className="hover:text-slate-200">
             Privacidad
           </Link>
         </p>
