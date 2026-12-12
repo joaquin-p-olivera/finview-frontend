@@ -111,9 +111,9 @@ function Feature({ icon, tone, title, children, visual, className = "" }) {
 
 function CartVisual() {
   const items = [
-    ["Leche entera 1L", "4 × $ 52", "$ 208"],
-    ["Yerba 1kg", "1 × $ 259", "$ 259"],
-    ["Bananas (kg)", "2 × $ 89", "$ 178"],
+    ["Leche entera 1L", "x4 - $ 52 c/u", "$ 208"],
+    ["Yerba 1kg", "x1", "$ 259"],
+    ["Bananas (kg)", "x2 - $ 89 c/u", "$ 178"],
   ];
   return (
     <ul className="divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-950 text-xs" aria-hidden="true">
