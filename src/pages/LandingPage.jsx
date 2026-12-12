@@ -111,9 +111,9 @@ function Feature({ icon, tone, title, children, visual, className = "" }) {
 
 function CartVisual() {
   const items = [
-    ["Leche entera 1L", "x4 · $ 52 c/u", "$ 208"],
-    ["Yerba 1kg", "x1", "$ 259"],
-    ["Bananas (kg)", "x2 · $ 89 c/u", "$ 178"],
+    ["Leche entera 1L", ["x4", "$ 52 c/u"], "$ 208"],
+    ["Yerba 1kg", ["x1"], "$ 259"],
+    ["Bananas (kg)", ["x2", "$ 89 c/u"], "$ 178"],
   ];
   return (
     <ul className="divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-950 text-xs" aria-hidden="true">
@@ -121,7 +121,10 @@ function CartVisual() {
         <li key={name} className="flex items-center justify-between gap-3 px-3 py-2">
           <span>
             <span className="block font-medium text-slate-50">{name}</span>
-            <span className="text-slate-500">{qty}</span>
+            <span className="mt-0.5 flex items-center gap-1.5 text-slate-500">
+              <span className="rounded-full border border-current px-1.5 text-[10px] leading-4">{qty[0]}</span>
+              {qty[1] && <span>{qty[1]}</span>}
+            </span>
           </span>
           <span className="font-semibold text-slate-50">{total}</span>
         </li>

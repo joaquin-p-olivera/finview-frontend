@@ -406,7 +406,10 @@ function PurchaseCartPage() {
                               {item.category_name}
                             </span>
                           )}
-                          <span className="whitespace-nowrap tabular-nums">{item.quantity > 1 ? `x${item.quantity} · ${formatCurrency(item.price)} c/u` : `x${item.quantity}`}</span>
+                          <span className="flex items-center gap-1.5 whitespace-nowrap tabular-nums">
+                            <span className="rounded-full border border-current px-1.5 text-xs leading-5">x{item.quantity}</span>
+                            {item.quantity > 1 && <span>{formatCurrency(item.price)} c/u</span>}
+                          </span>
                           {item.pending && (
                             <span className="text-xs text-amber-300">Sin enviar</span>
                           )}
