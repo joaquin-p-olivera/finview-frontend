@@ -15,11 +15,11 @@ import HelpPage from "./pages/HelpPage";
 import LandingPage from "./pages/LandingPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import ProfilePage from "./pages/ProfilePage";
+import NotFoundPage from "./pages/NotFoundPage";
 import PurchaseDashboardPage from "./pages/purchase/PurchaseDashboardPage";
 import PurchaseCartPage from "./pages/purchase/PurchaseCartPage";
 import PurchaseListsPage from "./pages/purchase/PurchaseListsPage";
 import PurchaseListDetailPage from "./pages/purchase/PurchaseListDetailPage";
-import PurchaseCategoriesPage from "./pages/purchase/PurchaseCategoriesPage";
 import PurchaseStatsPage from "./pages/purchase/PurchaseStatsPage";
 import PurchaseStoresPage from "./pages/purchase/PurchaseStoresPage";
 import PurchaseProductsPage from "./pages/purchase/PurchaseProductsPage";
@@ -56,11 +56,15 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/help" element={<HelpPage />} />
-        <Route path="/privacidad" element={<PrivacyPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route
-          path="/perfil"
+          path="/profile"
           element={isAuthenticated ? <ProfilePage /> : <Navigate to="/login" replace />}
         />
+        {/* Old Spanish paths, kept so saved links (and the privacy policy URL
+            of the Google consent screen) keep working. */}
+        <Route path="/privacidad" element={<Navigate to="/privacy" replace />} />
+        <Route path="/perfil" element={<Navigate to="/profile" replace />} />
         <Route
           path="/onboarding"
           element={isAuthenticated ? <OnboardingPage /> : <Navigate to="/login" replace />}
@@ -115,7 +119,7 @@ function App() {
         />
         <Route
           path="/purchase/categories"
-          element={isAuthenticated ? <PurchaseCategoriesPage /> : <Navigate to="/login" replace />}
+          element={isAuthenticated ? <Navigate to="/purchase/stores#categorias" replace /> : <Navigate to="/login" replace />}
         />
         <Route
           path="/purchase/stores"
@@ -133,6 +137,8 @@ function App() {
           path="/purchase/stats"
           element={isAuthenticated ? <PurchaseStatsPage /> : <Navigate to="/login" replace />}
         />
+        {/* Anything else: a 404 page instead of an empty screen. */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </div>
   );

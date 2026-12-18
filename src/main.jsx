@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import { DialogProvider } from "./components/common/Dialogs";
 import { warmUpApi } from "./api/client";
 import "./styles.css";
 // Applies the saved light / dark theme and follows the device when it's "Sistema".
@@ -19,7 +20,9 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <DialogProvider>
+        <App />
+      </DialogProvider>
     </BrowserRouter>
   </React.StrictMode>
 );

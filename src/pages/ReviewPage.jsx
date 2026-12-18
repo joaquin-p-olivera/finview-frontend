@@ -6,6 +6,7 @@ import ReviewTable from "../components/review/ReviewTable";
 import PdfViewer from "../components/review/PdfViewer";
 import ReviewTotals from "../components/review/ReviewTotals";
 import { Icon } from "../components/common/PageParts";
+import { useConfirm } from "../components/common/Dialogs";
 
 const CHECK = "M5 12.5 10 17 19 7";
 const EYE = "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z";
@@ -18,6 +19,7 @@ const formatDate = (iso) => {
 };
 
 function ReviewPage() {
+  const confirm = useConfirm();
   const { id } = useParams();
   const navigate = useNavigate();
   // the uploaded PDF, passed along by UploadPage (the API doesn't store it)
@@ -92,7 +94,13 @@ function ReviewPage() {
   };
 
   const handleCancel = async () => {
-    if (!window.confirm("¿Descartar este estado de cuenta? Vas a tener que subirlo de nuevo.")) return;
+    const ok = await confirm({
+      title: "¿Descartar este estado de cuenta?",
+      message: "Vas a tener que subirlo de nuevo.",
+      confirmLabel: "Descartar",
+      danger: true,
+    });
+    if (!ok) return;
     try {
       await deleteStatement(id);
     } catch (err) {

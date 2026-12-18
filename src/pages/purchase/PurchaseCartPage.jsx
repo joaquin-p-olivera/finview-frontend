@@ -11,6 +11,7 @@ import { suggestProducts } from "./productSearch";
 import { getErrorMessage } from "../../api/client";
 import LoadingScreen from "../../components/common/LoadingScreen";
 import SyncBanner from "../../components/common/SyncBanner";
+import { useAlert, useConfirm, useToast } from "../../components/common/Dialogs";
 import { flushOutbox, getOutboxState, onOutboxOpSent, onOutboxSynced } from "../../offline/outbox";
 import {
   applyCartOps,
@@ -35,6 +36,9 @@ function chipStyle(color, selected = false, shade = (x) => x) {
 }
 
 function PurchaseCartPage() {
+  const confirm = useConfirm();
+  const alert = useAlert();
+  const toast = useToast();
   const ct = useChartTheme();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -148,27 +152,41 @@ function PurchaseCartPage() {
     setEditingItem(null);
   };
 
-  const handleDeleteItem = (item) => {
-    if (!confirm("¿Eliminar este producto?")) return;
+  const handleDeleteItem = async (item) => {
+    const ok = await confirm({
+      title: `¿Eliminar ${item.product_name ? `"${item.product_name}"` : "este producto"} del carrito?`,
+      confirmLabel: "Eliminar",
+      danger: true,
+    });
+    if (!ok) return;
     queueDeleteCartItem(id, item.id, item.product_name);
   };
 
   const handleComplete = async () => {
-    if (!confirm("¿Finalizar este carrito?")) return;
+    const ok = await confirm({
+      title: "¿Finalizar este carrito?",
+      message: "Ya no vas a poder agregar ni editar productos.",
+      confirmLabel: "Finalizar",
+    });
+    if (!ok) return;
     setCompleting(true);
     try {
       // Everything added in the store has to reach the server before the
       // cart is closed.
       await flushOutbox();
       if (pendingCountFor(getOutboxState().ops, id) > 0) {
-        alert("Todavía hay productos sin enviar al servidor. Quedan guardados en el teléfono; finalizá el carrito cuando haya conexión.");
+        await alert({
+          title: "Faltan productos por enviar",
+          message:
+            "Todavía hay productos sin enviar al servidor. Quedan guardados en el teléfono; finalizá el carrito cuando haya conexión.",
+        });
         return;
       }
       await completeCart(id);
       writeCache(cacheKeys.cart(id), null);
       navigate("/purchase");
     } catch (err) {
-      alert(getErrorMessage(err, "Error al completar carrito"));
+      toast.error(getErrorMessage(err, "No se pudo finalizar el carrito."));
     } finally {
       setCompleting(false);
     }

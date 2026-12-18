@@ -6,6 +6,7 @@ import { registerRequest, loginRequest, fetchMe } from "../api/auth";
 import { useAuthStore } from "../store/authStore";
 import GoogleSignIn from "../components/auth/GoogleSignIn";
 import AuthLayout from "../components/auth/AuthLayout";
+import { useToast } from "../components/common/Dialogs";
 
 const schema = z
   .object({
@@ -20,6 +21,7 @@ const schema = z
   });
 
 function RegisterPage() {
+  const toast = useToast();
   const navigate = useNavigate();
   const setToken = useAuthStore((s) => s.setToken);
   const setUser = useAuthStore((s) => s.setUser);
@@ -46,7 +48,7 @@ function RegisterPage() {
       navigate("/onboarding", { replace: true });
     } catch (err) {
       console.error(err);
-      alert("No se pudo crear la cuenta. Probá con otro email o username.");
+      toast.error("No se pudo crear la cuenta. Probá con otro email o username.");
     }
   };
 
@@ -124,7 +126,7 @@ function RegisterPage() {
         </p>
         <p className="mt-2 text-center text-xs text-slate-500">
           Al crear tu cuenta aceptás la{" "}
-          <Link to="/privacidad" className="text-slate-400 underline hover:text-slate-200">
+          <Link to="/privacy" className="text-slate-400 underline hover:text-slate-200">
             política de privacidad
           </Link>
           .

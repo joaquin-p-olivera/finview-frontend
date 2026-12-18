@@ -20,12 +20,14 @@ import {
   writeCache,
 } from "../../offline/purchaseOffline";
 import AppHeader from "../../components/common/AppHeader";
-import { Card, Icon, ICONS, Initial, PageTitle } from "../../components/common/PageParts";
+import { useToast } from "../../components/common/Dialogs";
+import { Card, Icon, ICONS, Initial, PageTitle, PURCHASE_LINKS } from "../../components/common/PageParts";
 import { useChartTheme } from "../../theme/chartTheme";
 
 const NEW_STORE = "__new__";
 
 function PurchaseDashboardPage() {
+  const toast = useToast();
   const navigate = useNavigate();
   // The last data the server returned opens the page instantly and without
   // signal; it's refreshed in the background.
@@ -103,7 +105,7 @@ function PurchaseDashboardPage() {
       setNewCartName("");
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.detail || "Error al crear carrito");
+      toast.error(err.response?.data?.detail || "Error al crear carrito");
     } finally {
       setCreatingCart(false);
     }
@@ -154,12 +156,7 @@ function PurchaseDashboardPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50">
       <AppHeader
-        links={[
-          { to: "/purchase/lists", label: "Listas" },
-          { to: "/purchase/products", label: "Productos" },
-          { to: "/purchase/stores", label: "Supermercados" },
-          { to: "/purchase/analysis", label: "Análisis" },
-        ]}
+        links={PURCHASE_LINKS}
       />
 
       <main className="mx-auto max-w-5xl px-4 pt-6 pb-10 md:px-6 md:pt-8">
@@ -322,7 +319,7 @@ function PurchaseDashboardPage() {
             <Card
               title="Categorías de productos"
               action={
-                <Link to="/purchase/categories" className="text-sm font-medium text-indigo-300 hover:text-indigo-200">
+                <Link to="/purchase/stores#categorias" className="text-sm font-medium text-indigo-300 hover:text-indigo-200">
                   Editar
                 </Link>
               }
@@ -330,7 +327,7 @@ function PurchaseDashboardPage() {
               {categories.length === 0 ? (
                 <p className="text-sm text-slate-400">
                   No tenés categorías.{" "}
-                  <Link to="/purchase/categories" className="font-medium text-indigo-300 hover:text-indigo-200">
+                  <Link to="/purchase/stores#categorias" className="font-medium text-indigo-300 hover:text-indigo-200">
                     Crear categorías
                   </Link>
                 </p>

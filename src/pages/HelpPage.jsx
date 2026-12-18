@@ -280,7 +280,7 @@ function HelpPage() {
       </LinkedContext.Provider>
 
       <footer className="pb-8 text-center text-xs text-slate-500">
-        <Link to="/privacidad" className="hover:text-slate-300">
+        <Link to="/privacy" className="hover:text-slate-300">
           Privacidad
         </Link>
       </footer>
