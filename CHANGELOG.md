@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.17.0] - 18 Dec 2026
+
 ### Added
 
 - A 404 page for addresses that don't exist, instead of an empty dark screen: the logo's magnifying glass, the address that was asked for and a way out (the dashboard or back when logged in, the home or the login when not), in both themes and on phones. ([#131](https://github.com/joaquin-p-olivera/finview-frontend/pull/131))
