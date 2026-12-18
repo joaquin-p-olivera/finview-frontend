@@ -1,15 +1,13 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { setEmailImportNotifications } from "../../api/emailImport";
+import { useToast } from "../common/Dialogs";
+import { Card, Icon } from "../common/PageParts";
 
-const NOTICE = {
-  on: {
-    text: "Te enviaremos un mail cuando nos llegue el PDF. Si no deseas ser notificado puedes desactivarlo ",
-    done: { title: "Avisos activados", message: "Listo, te enviaremos un mail cuando nos llegue el PDF." },
-  },
-  off: {
-    text: "No te enviaremos un mail cuando nos llegue el PDF. Si deseas ser notificado, puedes activar las notificaciones ",
-    done: { title: "Avisos desactivados", message: "Listo, ya no te enviaremos un mail cuando nos llegue el PDF." },
-  },
+const BELL_ICON = "M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0";
+
+const DONE = {
+  on: "Listo, te vamos a mandar un mail cuando nos llegue el PDF.",
+  off: "Listo, ya no te vamos a mandar un mail cuando nos llegue el PDF.",
 };
 
 const errorDetail = (err) => {
@@ -18,101 +16,53 @@ const errorDetail = (err) => {
   return err?.response ? null : "No hay conexión con el servidor.";
 };
 
-// Closing text of the import page: says whether the notice email is on and lets
-// the user flip it. The backend answer decides what the result modal says.
+// Card with a switch for the "a statement arrived" notice email. The backend
+// answer decides the switch's state and the message shown after the change.
 function NotificationsNotice({ enabled, onChange }) {
+  const toast = useToast();
   const [saving, setSaving] = useState(false);
-  const [result, setResult] = useState(null);
-
-  useEffect(() => {
-    if (!result) return;
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") setResult(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [result]);
 
   const toggle = async () => {
     setSaving(true);
     try {
       const data = await setEmailImportNotifications(!enabled);
       onChange(data);
-      setResult({ ok: true, ...NOTICE[data.notifications ? "on" : "off"].done });
+      toast.success(DONE[data.notifications ? "on" : "off"]);
     } catch (err) {
-      setResult({
-        ok: false,
-        title: "No se pudo cambiar",
-        message: "No pudimos guardar tu preferencia de avisos. Probá de nuevo en un rato.",
-        detail: errorDetail(err),
-      });
+      const detail = errorDetail(err);
+      toast.error(`No pudimos guardar tu preferencia de avisos.${detail ? ` ${detail}` : " Probá de nuevo en un rato."}`);
     } finally {
       setSaving(false);
     }
   };
 
-  const notice = NOTICE[enabled ? "on" : "off"];
-
   return (
-    <>
-      <p className="text-sm text-slate-400">
-        {notice.text}
+    <Card padding="p-4">
+      <div className="flex items-center gap-3">
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-slate-300">
+          <Icon d={BELL_ICON} size={17} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p id="notifications-label" className="text-sm font-semibold">
+            Avisarme por mail
+          </p>
+          <p className="text-xs text-slate-500">Cuando llega un estado de cuenta.</p>
+        </div>
         <button
           type="button"
+          role="switch"
+          aria-checked={enabled}
+          aria-labelledby="notifications-label"
           onClick={toggle}
           disabled={saving}
-          className="text-indigo-400 underline hover:text-indigo-300 disabled:opacity-60"
+          className={`inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors disabled:opacity-60 ${
+            enabled ? "bg-indigo-500" : "bg-slate-700"
+          }`}
         >
-          {saving ? "Guardando..." : "aquí"}
+          <span className={`h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${enabled ? "translate-x-5" : ""}`} />
         </button>
-        .
-      </p>
-
-      {result && (
-        <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-4"
-          onClick={() => setResult(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="notifications-result-title"
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-sm rounded-xl border border-slate-700 bg-slate-900 p-6"
-          >
-            <button
-              type="button"
-              onClick={() => setResult(null)}
-              aria-label="Cerrar"
-              className="absolute right-3 top-2 text-2xl leading-none text-slate-400 hover:text-slate-50"
-            >
-              ×
-            </button>
-            <div
-              className={`mb-3 flex h-10 w-10 items-center justify-center rounded-full text-xl ${
-                result.ok ? "bg-emerald-500/15 text-emerald-400" : "bg-red-500/15 text-red-400"
-              }`}
-              aria-hidden="true"
-            >
-              {result.ok ? "✓" : "!"}
-            </div>
-            <h3 id="notifications-result-title" className="text-lg font-semibold">
-              {result.title}
-            </h3>
-            <p className="mt-2 text-sm text-slate-300">{result.message}</p>
-            {result.detail && <p className="mt-1 text-xs text-slate-400">Detalle: {result.detail}</p>}
-            <button
-              type="button"
-              onClick={() => setResult(null)}
-              autoFocus
-              className="mt-5 w-full rounded-lg border border-slate-700 py-2 text-sm text-slate-300 hover:bg-slate-800"
-            >
-              Cerrar
-            </button>
-          </div>
-        </div>
-      )}
-    </>
+      </div>
+    </Card>
   );
 }
 
