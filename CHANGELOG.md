@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- New Pagos section (replaces the "Pagos Manuales" Google Sheet): each month's payments from your gastos fijos, with the date you plan to pay each one, its due date, a check to mark it paid (one tap for fixed amounts, a modal for variable ones, "usar este importe de ahora en adelante" when a fixed amount changes), what's left to pay and where. Mis gastos fijos (`/payments/fixed`) to create, edit, pause or delete them: fixed or variable amount, every month / every 2 or 3 months / yearly / specific months / installments / once, pay the month before, auto debit, where you pay it and an encrypted reference. Needs [finview-backend#105](https://github.com/joaquin-p-olivera/finview-backend/pull/105). ([#136](https://github.com/joaquin-p-olivera/finview-frontend/pull/136))
+
 ## [1.17.0] - 18 Dec 2026
 
 ### Added
