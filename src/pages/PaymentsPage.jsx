@@ -28,6 +28,7 @@ import {
 import { appHref, isPhone, openApp, paymentApp } from "../components/payments/paymentApps";
 import mercadoPagoPath from "../components/payments/logos/mercadoPagoPath";
 import santanderFlame from "../components/payments/logos/santander-flame.png";
+import suciveSPath, { SUCIVE_S_VIEWBOX } from "../components/payments/logos/suciveSPath";
 
 /*
   Pagos: the payments of a month, from the user's gastos fijos.
@@ -110,7 +111,26 @@ function RowMenu({ payment, onPayWithDetails, onEdit, onSkip, onRestore, onUnpay
   );
 }
 
-// Opens the app (or website) where this payment is made, as a button with its logo
+// The round brand mark of the app (or website) where a payment is made
+function BrandMark({ app, className = "h-6 w-6" }) {
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center rounded-full text-white ${className}`} style={{ background: app.color }}>
+      {app.key === "mercadopago" && (
+        <svg viewBox="0 0 24 24" className="h-[72%] w-[72%]" fill="currentColor" aria-hidden="true">
+          <path d={mercadoPagoPath} />
+        </svg>
+      )}
+      {(app.key === "appSantander" || app.key === "pagosSantander") && <img src={santanderFlame} alt="" className="h-[55%] w-auto" />}
+      {app.key === "sucive" && (
+        <svg viewBox={SUCIVE_S_VIEWBOX} className="h-[68%] w-[68%]" fill="currentColor" aria-hidden="true">
+          <path d={suciveSPath} />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+// "Pagar ↗": opens the app (or website) where this payment is made
 function OpenAppLink({ app, className = "" }) {
   return (
     <a
@@ -119,17 +139,11 @@ function OpenAppLink({ app, className = "" }) {
       {...(isPhone() ? {} : { target: "_blank", rel: "noopener noreferrer" })}
       aria-label={`Pagar en ${app.label}`}
       title={`Pagar en ${app.label}`}
-      className={`h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-bold text-white shadow-xs hover:brightness-110 ${className}`}
-      style={{ background: app.color }}
+      className={`shrink-0 items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 pl-0.5 pr-2.5 font-semibold text-slate-200 hover:border-indigo-400 hover:text-slate-50 ${className}`}
     >
-      {app.key === "mercadopago" && (
-        <svg viewBox="0 0 24 24" className="h-5 w-7" fill="currentColor" aria-hidden="true">
-          <path d={mercadoPagoPath} />
-        </svg>
-      )}
-      {(app.key === "appSantander" || app.key === "pagosSantander") && <img src={santanderFlame} alt="" className="h-4 w-auto" />}
-      {app.key === "pagosSantander" && <span>Pagos</span>}
-      {app.key === "sucive" && <span className="tracking-wide">SUCIVE</span>}
+      <BrandMark app={app} className="h-[calc(100%-4px)] aspect-square" />
+      Pagar
+      <Icon d="M7 17 17 7M9 7h8v8" size={11} className="text-slate-500" />
     </a>
   );
 }
@@ -192,11 +206,10 @@ function PaymentRow({ payment, busy, onCheck, ...actions }) {
           {paid && payment.paid_on && <Tag tone="emerald">Pagado el {shortDate(payment.paid_on)}</Tag>}
           {skipped && <Tag>No corresponde este mes</Tag>}
           {!paid && !skipped && payment.auto_debit && <Tag>Se debita solo</Tag>}
-          {app && <OpenAppLink app={app} className="inline-flex sm:hidden" />}
           {payment.notes && <span className="truncate italic">{payment.notes}</span>}
         </div>
       </div>
-      <div className="hidden w-24 shrink-0 justify-end sm:flex">{app && <OpenAppLink app={app} className="inline-flex" />}</div>
+      <div className="hidden w-28 shrink-0 justify-end sm:flex">{app && <OpenAppLink app={app} className="inline-flex h-8 text-xs" />}</div>
       <div className="w-28 shrink-0 text-right sm:w-32">
         <p className="font-semibold tabular-nums">
           {amount === null || amount === undefined ? (
@@ -209,6 +222,7 @@ function PaymentRow({ payment, busy, onCheck, ...actions }) {
           )}
         </p>
         <p className="text-[11px] text-slate-500">{payment.amount_type === "fixed" ? "Fijo" : "Variable"}</p>
+        {app && <OpenAppLink app={app} className="mt-1.5 inline-flex h-7 text-xs sm:hidden" />}
       </div>
       <RowMenu payment={payment} {...actions} />
     </li>

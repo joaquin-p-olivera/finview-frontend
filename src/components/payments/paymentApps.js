@@ -34,7 +34,7 @@ const APPS = {
   sucive: {
     // patente and traffic fines: website only
     label: "SUCIVE",
-    color: "#1C4E9C",
+    color: "#007632",
     web: "https://www.sucive.gub.uy/",
   },
   appSantander: {
