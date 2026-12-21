@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon, ICONS, IconButton, INPUT_CLASS, BUTTON_CLASS } from "../common/PageParts";
 import { amountInput, apiError, formatMoney, parseAmount, todayIso } from "./paymentUtils";
+import { APP_METHODS, appMethodLabel } from "./paymentApps";
 
 export const CANCEL_CLASS =
   "rounded-full border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 sm:py-2";
@@ -60,24 +61,60 @@ export function Field({ label, hint, children, className = "" }) {
   );
 }
 
+const OTHER = "__other";
+
+// "Dónde lo pagás": a dropdown with the apps that get a "Pagar" button, the
+// other methods the user already used, and "Otro…" to type a new one
 export function MethodInput({ value, onChange, methods }) {
-  const listId = useId();
+  const others = [...new Set(methods.filter((m) => m && !appMethodLabel(m)))].sort((a, b) => a.localeCompare(b, "es"));
+  const known = !value || appMethodLabel(value) || others.includes(value);
+  const [typing, setTyping] = useState(!known);
+  const selected = typing ? OTHER : appMethodLabel(value) || value || "";
+
+  const choose = (option) => {
+    if (option === OTHER) {
+      setTyping(true);
+      onChange("");
+    } else {
+      setTyping(false);
+      onChange(option);
+    }
+  };
+
   return (
-    <>
-      <input
-        className={`${INPUT_CLASS} w-full`}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        list={listId}
-        maxLength={80}
-        placeholder="MercadoPago, App Santander…"
-      />
-      <datalist id={listId}>
-        {methods.map((m) => (
-          <option key={m} value={m} />
-        ))}
-      </datalist>
-    </>
+    <div className="space-y-2">
+      <select className={`${INPUT_CLASS} w-full`} value={selected} onChange={(e) => choose(e.target.value)}>
+        <option value="">Sin especificar</option>
+        <optgroup label="Con botón para pagar">
+          {APP_METHODS.map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
+        </optgroup>
+        {others.length > 0 && (
+          <optgroup label="Otros que usaste">
+            {others.map((m) => (
+              <option key={m} value={m}>
+                {m}
+              </option>
+            ))}
+          </optgroup>
+        )}
+        <option value={OTHER}>Otro…</option>
+      </select>
+      {typing && (
+        <input
+          className={`${INPUT_CLASS} w-full`}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          maxLength={80}
+          placeholder="Transferencia, débito automático…"
+          aria-label="Otra forma de pago"
+          autoFocus
+        />
+      )}
+    </div>
   );
 }
 

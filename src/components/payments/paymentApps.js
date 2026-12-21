@@ -67,6 +67,15 @@ const METHODS = {
   paginadesucive: "sucive",
 };
 
+// The options of the "Dónde lo pagás" dropdown that get a "Pagar" button
+export const APP_METHODS = ["Mercado Pago", "App Pagos Santander", "App Santander", "SUCIVE"];
+
+// The dropdown option for a saved payment_method ("MercadoPago" -> "Mercado Pago")
+export const appMethodLabel = (paymentMethod) => {
+  const key = METHODS[normalize(paymentMethod)];
+  return key ? APP_METHODS.find((m) => METHODS[normalize(m)] === key) : null;
+};
+
 export const paymentApp = (paymentMethod) => {
   const key = METHODS[normalize(paymentMethod)];
   return key ? { key, ...APPS[key] } : null;
