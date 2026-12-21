@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba de links de Mercado Pago</title>
+<style>
+body{margin:0;background:#0b0f17;color:#e2e8f0;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:28px;margin:0 0 8px}p{color:#94a3b8;margin:0 0 16px}
+ol{list-style:none;padding:0;margin:0;border-top:1px solid #1e293b}
+li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #1e293b}
+b{width:2em;color:#94a3b8}a{flex:1;min-height:44px;display:flex;align-items:center;color:#38bdf8;font-weight:600;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>¿Cuál abre Servicios?</h1>
+<p>Página temporal. Tocá cada link y anotá el número del que abre la pestaña Servicios de Mercado Pago.</p>
+<ol id="list"></ol>
+</main>
+<script>
+var links=["mercadopago://bill-payments/?from=home_mp&version=2","mercadopago://bill-payments/hub","mercadopago://bill-payments/home","mercadopago://bill_payments","mercadopago://utility-payments","mercadopago://utility_payments","mercadopago://utilities","mercadopago://services","mercadopago://payments","mercadopago://bills","mercadopago://home?tab=services","mercadopago://home/services","mercadopago://home?tab=bill_payments","mercadopago://services/hub"];
+document.getElementById("list").innerHTML=links.map(function(l,i){var e=l.replace(/&/g,"&amp;");return '<li><b>'+(i+1)+'</b><a href="'+e+'">'+e+'</a></li>'}).join("");
+</script></body></html>
