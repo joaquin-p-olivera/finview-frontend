@@ -18,6 +18,7 @@
 const APPS = {
   mercadopago: {
     label: "Mercado Pago",
+    color: "#00B1EA",
     androidPackage: "com.mercadopago.wallet",
     iosScheme: "mercadopago://",
     iosStore: "https://apps.apple.com/uy/app/id925436649",
@@ -25,6 +26,7 @@ const APPS = {
   },
   pagosSantander: {
     label: "Pagos Santander",
+    color: "#EC0000",
     androidPackage: "uy.com.banred.santander",
     iosStore: null,
     web: "https://www.santander.com.uy/",
@@ -32,10 +34,12 @@ const APPS = {
   sucive: {
     // patente and traffic fines: website only
     label: "SUCIVE",
+    color: "#1C4E9C",
     web: "https://www.sucive.gub.uy/",
   },
   appSantander: {
     label: "App Santander",
+    color: "#EC0000",
     androidPackage: "uy.com.Santander",
     iosStore: "https://apps.apple.com/uy/app/id938240853",
     web: "https://www.santander.com.uy/",

@@ -26,6 +26,8 @@ import {
   shortDate,
 } from "../components/payments/paymentUtils";
 import { appHref, isPhone, openApp, paymentApp } from "../components/payments/paymentApps";
+import mercadoPagoPath from "../components/payments/logos/mercadoPagoPath";
+import santanderFlame from "../components/payments/logos/santander-flame.png";
 
 /*
   Pagos: the payments of a month, from the user's gastos fijos.
@@ -108,19 +110,26 @@ function RowMenu({ payment, onPayWithDetails, onEdit, onSkip, onRestore, onUnpay
   );
 }
 
-const EXTERNAL = "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5";
-
-// Opens the app (or website) where this payment is made
-function OpenAppLink({ app }) {
+// Opens the app (or website) where this payment is made, as a button with its logo
+function OpenAppLink({ app, className = "" }) {
   return (
     <a
       href={appHref(app)}
       onClick={(e) => openApp(app, e)}
       {...(isPhone() ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-      className="inline-flex items-center gap-1 rounded-full border border-indigo-500/40 bg-indigo-500/10 px-2 py-0.5 text-[11px] font-semibold text-indigo-300 hover:bg-indigo-500/20"
+      aria-label={`Pagar en ${app.label}`}
+      title={`Pagar en ${app.label}`}
+      className={`h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-bold text-white shadow-xs hover:brightness-110 ${className}`}
+      style={{ background: app.color }}
     >
-      Abrir {app.label}
-      <Icon d={EXTERNAL} size={11} />
+      {app.key === "mercadopago" && (
+        <svg viewBox="0 0 24 24" className="h-5 w-7" fill="currentColor" aria-hidden="true">
+          <path d={mercadoPagoPath} />
+        </svg>
+      )}
+      {(app.key === "appSantander" || app.key === "pagosSantander") && <img src={santanderFlame} alt="" className="h-4 w-auto" />}
+      {app.key === "pagosSantander" && <span>Pagos</span>}
+      {app.key === "sucive" && <span className="tracking-wide">SUCIVE</span>}
     </a>
   );
 }
@@ -183,11 +192,12 @@ function PaymentRow({ payment, busy, onCheck, ...actions }) {
           {paid && payment.paid_on && <Tag tone="emerald">Pagado el {shortDate(payment.paid_on)}</Tag>}
           {skipped && <Tag>No corresponde este mes</Tag>}
           {!paid && !skipped && payment.auto_debit && <Tag>Se debita solo</Tag>}
-          {app && <OpenAppLink app={app} />}
+          {app && <OpenAppLink app={app} className="inline-flex sm:hidden" />}
           {payment.notes && <span className="truncate italic">{payment.notes}</span>}
         </div>
       </div>
-      <div className="shrink-0 text-right">
+      <div className="hidden w-24 shrink-0 justify-end sm:flex">{app && <OpenAppLink app={app} className="inline-flex" />}</div>
+      <div className="w-28 shrink-0 text-right sm:w-32">
         <p className="font-semibold tabular-nums">
           {amount === null || amount === undefined ? (
             <span className="text-slate-500">—</span>
