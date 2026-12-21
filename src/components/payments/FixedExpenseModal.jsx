@@ -207,7 +207,7 @@ export default function FixedExpenseModal({ fixedExpense, categories, methods, o
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Nombre" className="sm:col-span-2">
-          <input className={`${INPUT_CLASS} w-full`} value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder="UTE, Alquiler, Tarjeta Itaú…" />
+          <input className={`${INPUT_CLASS} w-full`} value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder="Alquiler, luz, tarjeta…" />
         </Field>
         <Field label="Categoría">
           <select className={SELECT_CLASS} value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>

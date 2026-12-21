@@ -438,7 +438,7 @@ function PaymentsPage() {
           <Card className="text-center">
             <p className="text-lg font-bold">Todavía no tenés gastos fijos</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
-              Cargá lo que pagás todos los meses o cada tanto (alquiler, UTE, la tarjeta…) y acá vas a ver cada mes qué te falta pagar, con un check para marcar lo que ya pagaste.
+              Cargá lo que pagás todos los meses o cada tanto (alquiler, la luz, la tarjeta…) y acá vas a ver cada mes qué te falta pagar, con un check para marcar lo que ya pagaste.
             </p>
             <button type="button" onClick={() => setCreating(true)} className={`${BUTTON_CLASS} mt-5`}>
               <Icon d={ICONS.plus} size={16} /> Nuevo gasto fijo
