@@ -11,11 +11,8 @@
     the website.
   - Computers: the website in a new tab.
 
-  None of these apps documents links to an inner section. Mercado Pago's own
-  home screen opens its bill payments ("Servicios") with
-  mercadopago://bill-payments/, so we use that route (not documented: if a
-  version of the app drops it, the app opens on its home screen). The Santander
-  apps open on their home screen.
+  None of these apps documents links to an inner section (e.g. Servicios), so
+  the app opens on its home screen.
 */
 
 const APPS = {
@@ -23,10 +20,7 @@ const APPS = {
     label: "Mercado Pago",
     color: "#00B1EA",
     androidPackage: "com.mercadopago.wallet",
-    // "Servicios" (bill payments) inside the app
-    scheme: "mercadopago",
-    path: "bill-payments/",
-    iosScheme: "mercadopago://bill-payments/",
+    iosScheme: "mercadopago://",
     iosStore: "https://apps.apple.com/uy/app/id925436649",
     web: "https://www.mercadopago.com.uy/",
   },
@@ -96,8 +90,7 @@ export const isPhone = () => isAndroid() || isIOS();
 // href for the <a>: an intent on Android, the website elsewhere
 export const appHref = (app) => {
   if (isAndroid() && app.androidPackage) {
-    const target = app.path ? `intent://${app.path}#Intent;scheme=${app.scheme};` : "intent://#Intent;";
-    return `${target}package=${app.androidPackage};S.browser_fallback_url=${encodeURIComponent(app.web)};end`;
+    return `intent://#Intent;package=${app.androidPackage};S.browser_fallback_url=${encodeURIComponent(app.web)};end`;
   }
   return app.web;
 };
