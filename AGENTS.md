@@ -63,6 +63,17 @@ src/
 └── utils/           # Utility functions
 ```
 
+## Pagos (gastos fijos)
+
+Replaces the "Pagos Manuales" Google Sheet. Backend: `/fixed-expenses` and `/payments` (`src/api/fixedExpenses.js`).
+
+| Page | Route | Description |
+|------|-------|-------------|
+| Pagos | `/payments` | One month (arrows to change it; by default the API picks the current month, or the next once the current has nothing pending): highlighted card with what's left to pay, paid vs total, next date to pay and next due date; pending by payment method (desktop); the list with "Por pagar" and "Pagados". The round check marks as paid: a fixed amount in one tap, a variable one opens `PayModal` (amount, date, where, receipt; if a fixed amount changed, "usar este importe de ahora en adelante"). Row menu: pay with details, edit this month (`EditMonthModal`), skip this month, unpay |
+| Mis gastos fijos | `/payments/fixed` | The user's fixed expenses grouped (gastos, pagos de tarjeta, pausados); a row opens `FixedExpenseModal` to edit, pause/reactivate or delete. `?edit=<id>` opens one |
+
+Words in the UI: "gasto fijo" (never "ítem"), "Pagar" = the date the user plans to pay it, "Vence" = the bill's due date, and the month is the one the payment covers (January's rent may be paid on 30/12). Components in `src/components/payments/` (`paymentUtils.js` has money, dates, periods `AAAA-MM` and amount parsing that accepts `20.600` and `1.764,36`).
+
 ## Purchase Module (Módulo de Compras)
 
 UI layer for the purchase module. Corresponds to backend's `purchase_` endpoints.
