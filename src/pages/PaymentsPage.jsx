@@ -25,6 +25,7 @@ import {
   shiftPeriod,
   shortDate,
 } from "../components/payments/paymentUtils";
+import { appHref, isPhone, openApp, paymentApp } from "../components/payments/paymentApps";
 
 /*
   Pagos: the payments of a month, from the user's gastos fijos.
@@ -107,6 +108,23 @@ function RowMenu({ payment, onPayWithDetails, onEdit, onSkip, onRestore, onUnpay
   );
 }
 
+const EXTERNAL = "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5";
+
+// Opens the app (or website) where this payment is made
+function OpenAppLink({ app }) {
+  return (
+    <a
+      href={appHref(app)}
+      onClick={(e) => openApp(app, e)}
+      {...(isPhone() ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+      className="inline-flex items-center gap-1 rounded-full border border-indigo-500/40 bg-indigo-500/10 px-2 py-0.5 text-[11px] font-semibold text-indigo-300 hover:bg-indigo-500/20"
+    >
+      Abrir {app.label}
+      <Icon d={EXTERNAL} size={11} />
+    </a>
+  );
+}
+
 function PaymentRow({ payment, busy, onCheck, ...actions }) {
   const ct = useChartTheme();
   const paid = payment.status === "paid";
@@ -114,6 +132,7 @@ function PaymentRow({ payment, busy, onCheck, ...actions }) {
   const planned = dateParts(payment.planned_date);
   const amount = paid ? payment.amount : payment.expected_amount;
   const lateToPay = payment.status === "pending" && daysUntil(payment.planned_date) < 0;
+  const app = payment.status === "pending" ? paymentApp(payment.payment_method) : null;
 
   return (
     <li className={`flex items-center gap-3 px-4 py-3 md:gap-4 md:px-5 ${paid || skipped ? "opacity-70" : ""}`}>
@@ -164,6 +183,7 @@ function PaymentRow({ payment, busy, onCheck, ...actions }) {
           {paid && payment.paid_on && <Tag tone="emerald">Pagado el {shortDate(payment.paid_on)}</Tag>}
           {skipped && <Tag>No corresponde este mes</Tag>}
           {!paid && !skipped && payment.auto_debit && <Tag>Se debita solo</Tag>}
+          {app && <OpenAppLink app={app} />}
           {payment.notes && <span className="truncate italic">{payment.notes}</span>}
         </div>
       </div>

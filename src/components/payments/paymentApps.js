@@ -1,0 +1,100 @@
+/*
+  "Abrir Mercado Pago / Santander" next to a pending payment, from its
+  payment_method. Only these three are recognized; any other method (or none)
+  shows no button.
+
+  - Android: an intent:// link with the app's package opens the installed app
+    (on its home screen) and falls back to the website when it isn't installed.
+  - iPhone / iPad: Mercado Pago opens with its mercadopago:// scheme; when that
+    doesn't work (or for the Santander apps, whose schemes aren't public) we go
+    to the App Store page, which shows "Abrir" when the app is installed, or to
+    the website.
+  - Computers: the website in a new tab.
+
+  None of these apps documents links to an inner section (e.g. Servicios), so
+  the app opens on its home screen.
+*/
+
+const APPS = {
+  mercadopago: {
+    label: "Mercado Pago",
+    androidPackage: "com.mercadopago.wallet",
+    iosScheme: "mercadopago://",
+    iosStore: "https://apps.apple.com/uy/app/id925436649",
+    web: "https://www.mercadopago.com.uy/",
+  },
+  pagosSantander: {
+    label: "Pagos Santander",
+    androidPackage: "uy.com.banred.santander",
+    iosStore: null,
+    web: "https://www.santander.com.uy/",
+  },
+  sucive: {
+    // patente and traffic fines: website only
+    label: "SUCIVE",
+    web: "https://www.sucive.gub.uy/",
+  },
+  appSantander: {
+    label: "App Santander",
+    androidPackage: "uy.com.Santander",
+    iosStore: "https://apps.apple.com/uy/app/id938240853",
+    web: "https://www.santander.com.uy/",
+  },
+};
+
+const normalize = (text) =>
+  (text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z]/g, "");
+
+// payment_method as written by the user -> app key, or null
+const METHODS = {
+  mercadopago: "mercadopago",
+  appmercadopago: "mercadopago",
+  apppagossantander: "pagosSantander",
+  pagossantander: "pagosSantander",
+  appsantander: "appSantander",
+  santanderapp: "appSantander",
+  sucive: "sucive",
+  websucive: "sucive",
+  paginasucive: "sucive",
+  paginadesucive: "sucive",
+};
+
+export const paymentApp = (paymentMethod) => {
+  const key = METHODS[normalize(paymentMethod)];
+  return key ? { key, ...APPS[key] } : null;
+};
+
+const isAndroid = () => /Android/i.test(navigator.userAgent);
+const isIOS = () =>
+  /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+export const isPhone = () => isAndroid() || isIOS();
+
+// href for the <a>: an intent on Android, the website elsewhere
+export const appHref = (app) => {
+  if (isAndroid() && app.androidPackage) {
+    return `intent://#Intent;package=${app.androidPackage};S.browser_fallback_url=${encodeURIComponent(app.web)};end`;
+  }
+  return app.web;
+};
+
+// onClick: on iOS try the app first; elsewhere let the link work
+export const openApp = (app, event) => {
+  if (!isIOS() || (!app.iosScheme && !app.iosStore)) return;
+  event.preventDefault();
+  const fallback = app.iosStore || app.web;
+  if (!app.iosScheme) {
+    // App Store page: shows "Abrir" when the app is installed
+    window.location.href = fallback;
+    return;
+  }
+  const timer = setTimeout(() => {
+    if (!document.hidden) window.location.href = fallback;
+  }, 1500);
+  document.addEventListener("visibilitychange", () => document.hidden && clearTimeout(timer), { once: true });
+  window.location.href = app.iosScheme;
+};
