@@ -79,6 +79,37 @@ function Switch({ checked, onChange, label }) {
   );
 }
 
+// A day of the month, or "Último día del mes" (saved as 31: shorter months use their last day)
+function DayInput({ value, onChange, placeholder, label }) {
+  const last = value === "31";
+  return (
+    <div className="flex gap-2">
+      {last ? (
+        <span className={`${INPUT_CLASS} flex w-full items-center text-slate-200`}>Último día del mes</span>
+      ) : (
+        <input
+          className={`${INPUT_CLASS} w-full min-w-0`}
+          inputMode="numeric"
+          value={value}
+          onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 2))}
+          placeholder={placeholder}
+          aria-label={label}
+        />
+      )}
+      <button
+        type="button"
+        aria-pressed={last}
+        onClick={() => onChange(last ? "" : "31")}
+        className={`shrink-0 rounded-full border px-3 text-xs font-medium ${
+          last ? "border-indigo-400 bg-indigo-500/15 text-indigo-300" : "border-slate-700 text-slate-400 hover:text-slate-50"
+        }`}
+      >
+        Último día
+      </button>
+    </div>
+  );
+}
+
 const PAYLOAD_KEYS = [
   "name", "category_id", "kind", "currency", "amount_type", "amount", "schedule", "interval_months", "months",
   "start_period", "end_period", "installments_total", "installments_first", "pay_day", "pay_month_before",
@@ -273,11 +304,11 @@ export default function FixedExpenseModal({ fixedExpense, categories, methods, o
             </div>
           )}
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field label="Día en que lo querés pagar" hint="Si el mes es más corto, el último día.">
-              <input className={`${INPUT_CLASS} w-full`} inputMode="numeric" value={payDay} onChange={(e) => setPayDay(e.target.value.replace(/\D/g, "").slice(0, 2))} placeholder="30" />
+            <Field group label="Día en que lo querés pagar" hint={payDay === "31" ? "En cada mes, su último día." : "Si el mes es más corto, el último día."}>
+              <DayInput value={payDay} onChange={setPayDay} placeholder="30" label="Día en que lo querés pagar" />
             </Field>
-            <Field label="Día de vencimiento" hint="Opcional. La fecha límite de la factura.">
-              <input className={`${INPUT_CLASS} w-full`} inputMode="numeric" value={dueDay} onChange={(e) => setDueDay(e.target.value.replace(/\D/g, "").slice(0, 2))} placeholder="10" />
+            <Field group label="Día de vencimiento" hint="Opcional. La fecha límite de la factura.">
+              <DayInput value={dueDay} onChange={setDueDay} placeholder="10" label="Día de vencimiento" />
             </Field>
             <Field label={frequency === "once" ? "Mes" : "Desde"} hint="El mes que cubre el primer pago.">
               <select
@@ -302,12 +333,12 @@ export default function FixedExpenseModal({ fixedExpense, categories, methods, o
           </div>
           {before && (
             <p className="mt-2 text-xs text-slate-500">
-              Ej.: el pago de {MONTHS[Number(startPeriod.slice(5)) - 1]} lo hacés el {payDay || "…"} de {MONTHS[(Number(startPeriod.slice(5)) + 10) % 12]}.
+              Ej.: el pago de {MONTHS[Number(startPeriod.slice(5)) - 1]} lo hacés {payDay === "31" ? "el último día" : `el ${payDay || "…"}`} de {MONTHS[(Number(startPeriod.slice(5)) + 10) % 12]}.
             </p>
           )}
         </div>
 
-        <Field label="Dónde lo pagás">
+        <Field group label="Dónde lo pagás">
           <MethodInput value={method} onChange={setMethod} methods={methods} />
         </Field>
         <Field label="N.º de cuenta o referencia" hint="Opcional. Se guarda cifrado.">

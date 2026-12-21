@@ -51,13 +51,15 @@ export function Modal({ title, subtitle, onClose, children, footer, wide, onSubm
   );
 }
 
-export function Field({ label, hint, children, className = "" }) {
+export function Field({ label, hint, children, className = "", group = false }) {
+  // group: a <div> instead of a <label>, for fields with more than one control
+  const Tag = group ? "div" : "label";
   return (
-    <label className={`block ${className}`}>
+    <Tag className={`block ${className}`}>
       <span className="mb-1.5 block text-sm font-medium text-slate-300">{label}</span>
       {children}
       {hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
-    </label>
+    </Tag>
   );
 }
 
@@ -196,7 +198,7 @@ export function PayModal({ payment, methods, onClose, onPay }) {
           <Field label="Fecha de pago">
             <input type="date" className={`${INPUT_CLASS} w-full`} value={paidOn} onChange={(e) => setPaidOn(e.target.value)} />
           </Field>
-          <Field label="Dónde lo pagaste">
+          <Field group label="Dónde lo pagaste">
             <MethodInput value={method} onChange={setMethod} methods={methods} />
           </Field>
         </div>

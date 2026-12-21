@@ -72,8 +72,9 @@ export const scheduleLabel = (fe) => {
 };
 
 export const daysLabel = (fe) => {
-  let text = `Pagar el ${fe.pay_day}${fe.pay_month_before ? " del mes anterior" : ""}`;
-  if (fe.due_day) text += ` · vence el ${fe.due_day}`;
+  const day = (d) => (d === 31 ? "el último día" : `el ${d}`);
+  let text = `Pagar ${day(fe.pay_day)}${fe.pay_month_before ? " del mes anterior" : ""}`;
+  if (fe.due_day) text += ` · vence ${day(fe.due_day)}`;
   return text;
 };
 
