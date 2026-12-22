@@ -28,7 +28,8 @@ const APPS = {
     label: "Pagos Santander",
     color: "#EC0000",
     androidPackage: "uy.com.banred.santander",
-    iosStore: null,
+    // "APP Pagos" (Banco Santander Uruguay) on the App Store
+    iosStore: "https://apps.apple.com/uy/app/id1135052532",
     web: "https://www.santander.com.uy/",
   },
   sucive: {
