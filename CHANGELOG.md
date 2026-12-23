@@ -7,6 +7,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.18.0] - 23 Dec 2026
+
+### Added
+
+- New Pagos section (replaces the "Pagos Manuales" Google Sheet): each month's payments from your gastos fijos, with the date you plan to pay, the due date and a check to mark them paid. Mis gastos fijos (`/payments/fixed`) to create, edit, pause or delete them (fixed or variable amount, monthly / every N months / specific months / installments / once). Pending payments made through Mercado Pago, App Pagos Santander, App Santander or SUCIVE get a "Pagar" button that opens that app on the phone or its website on a computer. ([#136](https://github.com/joaquin-p-olivera/finview-frontend/pull/136))
+
 ## [1.17.0] - 18 Dec 2026
 
 ### Added

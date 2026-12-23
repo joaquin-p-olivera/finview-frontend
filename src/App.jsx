@@ -11,6 +11,8 @@ import TransactionsPage from "./pages/TransactionsPage";
 import CategoriesPage from "./pages/CategoriesPage";
 import ReportsPage from "./pages/ReportsPage";
 import EvolutionPage from "./pages/EvolutionPage";
+import PaymentsPage from "./pages/PaymentsPage";
+import FixedExpensesPage from "./pages/FixedExpensesPage";
 import HelpPage from "./pages/HelpPage";
 import LandingPage from "./pages/LandingPage";
 import PrivacyPage from "./pages/PrivacyPage";
@@ -88,6 +90,14 @@ function App() {
         <Route
           path="/evolution"
           element={isAuthenticated ? <EvolutionPage /> : <Navigate to="/login" replace />}
+        />
+        <Route
+          path="/payments"
+          element={isAuthenticated ? <PaymentsPage /> : <Navigate to="/login" replace />}
+        />
+        <Route
+          path="/payments/fixed"
+          element={isAuthenticated ? <FixedExpensesPage /> : <Navigate to="/login" replace />}
         />
         <Route
           path="/upload"
