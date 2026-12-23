@@ -10,12 +10,13 @@ import { displayFullName, initialsName } from "../../store/userName";
 //   "Subir estado", the theme picker and an avatar menu (user, Mi perfil, privacy, logout).
 // - Phones: logo and theme picker on top, and a tab bar at the bottom with
 //   Inicio, Movimientos, a round "+" to upload a statement, Compras and "Más",
-//   which opens a sheet with the rest (Reportes, Evolución, Ayuda, theme, user).
+//   which opens a sheet with the rest (Pagos, Reportes, Evolución, Ayuda, theme, user).
 // Links a page passes that aren't main sections (e.g. Listas, Productos in
 // Compras) show as a second row of pills under the bar.
 const MAIN_LINKS = [
   { to: "/", label: "Inicio", match: ["/", "/dashboard"] },
   { to: "/transactions", label: "Transacciones" },
+  { to: "/payments", label: "Pagos" },
   { to: "/reports", label: "Reportes" },
   { to: "/evolution", label: "Evolución" },
   { to: "/purchase", label: "Compras" },
@@ -131,7 +132,7 @@ function AppHeader({ links = [] }) {
     null,
     { to: "/purchase", label: "Compras", icon: "cart" },
   ];
-  const moreLinks = MAIN_LINKS.filter((l) => ["/reports", "/evolution", "/help"].includes(l.to));
+  const moreLinks = MAIN_LINKS.filter((l) => ["/payments", "/reports", "/evolution", "/help"].includes(l.to));
   const moreActive = moreLinks.some((l) => isActive(l, pathname));
 
   return (
