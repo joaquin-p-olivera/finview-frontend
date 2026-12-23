@@ -106,9 +106,26 @@ export const openApp = (app, event) => {
     window.location.href = fallback;
     return;
   }
+  // If the app opened, Safari loses focus or hides the page (and pauses the
+  // timer): any of those cancels the App Store fallback. A timer that fires
+  // late also means we were in the background, so it doesn't redirect either.
+  const started = Date.now();
+  let left = false;
+  const cancel = () => {
+    left = true;
+    clearTimeout(timer);
+  };
+  const events = ["blur", "pagehide", "visibilitychange"];
+  const cleanup = () => events.forEach((e) => window.removeEventListener(e, onLeave, true));
+  const onLeave = (e) => {
+    if (e.type !== "visibilitychange" || document.hidden) cancel();
+  };
+  events.forEach((e) => window.addEventListener(e, onLeave, true));
+  document.addEventListener("visibilitychange", onLeave, { once: true });
   const timer = setTimeout(() => {
-    if (!document.hidden) window.location.href = fallback;
+    cleanup();
+    if (!left && !document.hidden && Date.now() - started < 2500) window.location.href = fallback;
   }, 1500);
-  document.addEventListener("visibilitychange", () => document.hidden && clearTimeout(timer), { once: true });
+  setTimeout(cleanup, 5000);
   window.location.href = app.iosScheme;
 };
